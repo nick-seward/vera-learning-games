@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Vera's Patterns Review</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(135deg,#ffd6a5 0%,#fdb9d8 30%,#c4b5fd 65%,#8fe3d0 100%);
+  background-attachment:fixed;
+  color:#2b2250;
+  touch-action:manipulation;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;
+}
+button{font-family:Arial,Helvetica,sans-serif;touch-action:manipulation;cursor:pointer;border:none;-webkit-appearance:none;appearance:none;font-weight:bold}
+button:active{transform:translateY(2px)}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;height:100vh;height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden}
+.screen.on{display:flex}
+h1{margin:0;font-size:clamp(26px,5.2vw,48px);color:#fff;text-shadow:0 3px 0 #d9468f,0 6px 14px rgba(0,0,0,.2);text-align:center;line-height:1.15}
+.sub{margin:4px 0 0;font-size:clamp(15px,2.4vw,20px);font-weight:bold;color:#5b2a6e;text-align:center;line-height:1.3}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font-weight:bold;font-size:clamp(15px,2.1vw,18px);box-shadow:0 3px 8px rgba(0,0,0,.08);color:#4a2a8a;white-space:nowrap}
+.btn{min-height:54px;min-width:54px;border-radius:18px;padding:8px 16px;font-size:clamp(16px,2.3vw,20px);color:#fff;background:linear-gradient(135deg,#7873f5,#4f46e5);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.btn.home{background:linear-gradient(135deg,#fb923c,#f97316)}
+.btn.next{background:linear-gradient(135deg,#22c55e,#15803d);font-size:clamp(20px,3vw,26px);padding:10px 26px;min-height:62px}
+.btn.hint{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3a2200;min-height:44px;padding:4px 14px;font-size:clamp(15px,2.1vw,18px);box-shadow:0 4px 0 #b45309}
+.btn:disabled{opacity:.45;box-shadow:none}
+.hidden{display:none!important}
+
+/* start */
+#start{align-items:center}
+#start .head{flex:0 0 auto;text-align:center;width:100%}
+.emoji-row{font-size:clamp(22px,4vw,32px);letter-spacing:6px;margin:2px 0 4px;text-align:center}
+.menu{flex:1 1 auto;width:100%;max-width:980px;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.topic{min-height:clamp(76px,10.5vh,120px);border-radius:20px;padding:8px 10px;font-size:clamp(16px,2.4vw,20px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.18);line-height:1.2;text-align:center}
+.topic small{font-size:clamp(12px,1.8vw,14px);font-weight:normal;opacity:.95}
+.t-next{background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.t-rule{background:linear-gradient(135deg,#c084fc,#7c3aed)}
+.t-rg{background:linear-gradient(135deg,#f472b6,#db2777)}
+.t-table{background:linear-gradient(135deg,#34d399,#059669)}
+.t-build{background:linear-gradient(135deg,#fbbf24,#d97706);color:#3a2200}
+.t-mistake{background:linear-gradient(135deg,#fb7185,#e11d48)}
+.bigs{display:grid;grid-template-columns:1fr;gap:10px}
+.bigmode{min-height:clamp(76px,10vh,110px);border-radius:22px;padding:10px 14px;font-size:clamp(18px,2.8vw,24px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.bigmode small{font-size:clamp(13px,2vw,16px);font-weight:normal}
+#mFull{background:linear-gradient(135deg,#ff6ec4,#e8457a)}
+#mMiss{background:linear-gradient(135deg,#fb923c,#ea580c)}
+#mMiss:disabled{opacity:.45;box-shadow:none}
+.links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;flex:0 0 auto}
+.homelink{display:block;text-align:center;color:#5b2a6e;font-weight:bold;font-size:clamp(15px,2.2vw,18px);text-decoration:none;padding:8px;flex:0 0 auto;min-height:40px}
+
+/* play */
+#play .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;margin-bottom:6px}
+#play .top .mid{flex:1;min-width:0}
+#qNum{font-weight:bold;font-size:clamp(14px,2.2vw,18px);color:#4a2a8a;text-align:center}
+.progress{height:12px;background:rgba(255,255,255,.6);border-radius:999px;overflow:hidden;margin-top:4px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#43e97b,#38f9d7);transition:width .3s}
+.qscroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(255,255,255,.93);border-radius:24px;padding:12px 14px 14px;box-shadow:0 8px 24px rgba(80,40,120,.18);display:flex;flex-direction:column}
+.qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tag{display:inline-block;background:#fce7f3;color:#9d174d;border-radius:999px;padding:4px 10px;font-size:clamp(12px,1.8vw,15px);font-weight:bold;margin-bottom:6px}
+.question{font-size:clamp(18px,3.1vw,28px);font-weight:bold;line-height:1.25;margin:0 0 8px;overflow-wrap:anywhere;text-align:center}
+.hintbox{background:#fffbeb;border:3px dashed #f59e0b;border-radius:16px;padding:8px 12px;margin:0 0 8px;font-size:clamp(15px,2.2vw,19px);line-height:1.4;text-align:left}
+#qVisual{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:6px}
+
+/* number chips + fields */
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.chip{min-width:60px;min-height:56px;padding:6px 12px;border-radius:16px;background:#ede9fe;border:4px solid #c4b5fd;font-size:clamp(22px,3.6vw,32px);font-weight:bold;color:#3b2a8a;display:flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif}
+button.chip{box-shadow:0 4px 0 #a78bfa}
+.chip.right,td.right,.cell.right{background:#bbf7d0!important;border-color:#16a34a!important;color:#14532d}
+.chip.wrong,td.wrong{background:#fecaca!important;border-color:#ef4444!important}
+.fld{min-width:72px;min-height:56px;border-radius:14px;background:#fff7d6;border:4px solid #f59e0b;color:#7c2d12;font-size:clamp(22px,3.6vw,32px);font-weight:bold;display:flex;align-items:center;justify-content:center;padding:4px 10px;font-family:Arial,Helvetica,sans-serif;cursor:pointer}
+.fld.act{background:#fff;border-color:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.2)}
+.fld.right{background:#bbf7d0;border-color:#16a34a;color:#14532d}
+.fld.wrong{background:#fee2e2;border-color:#ef4444;color:#166534}
+.fld .old{font-size:.55em;text-decoration:line-through;color:#b91c1c;margin-right:6px}
+td.fld{display:table-cell;text-align:center;vertical-align:middle}
+.caplab{font-size:clamp(12px,1.8vw,15px);color:#6b21a8;font-weight:bold;text-align:center}
+.note{font-size:clamp(14px,2vw,17px);color:#6b21a8;font-weight:bold;text-align:center}
+
+/* table */
+table.vt{border-collapse:separate;border-spacing:0;border:4px solid #8b5cf6;border-radius:14px;overflow:hidden;background:#fff;max-width:100%}
+table.vt th,table.vt td{border:2px solid #c4b5fd;min-width:64px;height:56px;text-align:center;font-size:clamp(20px,3.2vw,30px);font-weight:bold;padding:2px 10px;color:#3b2a8a}
+table.vt th{background:#ede9fe;font-size:clamp(14px,2.2vw,20px);color:#5b21b6}
+table.vt td.fld{border:2px solid #f59e0b}
+table.vt td.fld.act{border:4px solid #e11d48}
+table.vt button.tdb{width:100%;height:100%;min-height:52px;background:#f5f3ff;font-size:inherit;color:#3b2a8a;border-radius:0}
+table.vt td.pick{padding:0}
+
+/* keypad */
+.keypad{display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center;margin:6px auto 4px}
+.key{min-height:56px;border-radius:16px;font-size:26px;color:#2b2250;background:linear-gradient(135deg,#fff,#f1ecff);border:4px solid #b9adff;box-shadow:0 4px 0 #b9adff}
+.key.go{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff;border-color:#15803d;box-shadow:0 4px 0 #15803d}
+.key.go:disabled{opacity:.4}
+.key.del{background:linear-gradient(135deg,#fecaca,#fca5a5);border-color:#f87171;box-shadow:0 4px 0 #f87171}
+
+/* choices */
+.choices{display:grid;grid-template-columns:1fr;gap:10px}
+.choice{min-height:58px;padding:10px 12px;border-radius:16px;font-size:clamp(16px,2.5vw,21px);font-weight:bold;color:#2b2250;background:linear-gradient(135deg,#fff,#f1ecff);border:4px solid #b9adff;box-shadow:0 4px 0 #b9adff;overflow-wrap:anywhere;line-height:1.25;text-align:left}
+.choice.right{background:linear-gradient(135deg,#b8ffcf,#6ee7a8);border-color:#16a34a;box-shadow:0 4px 0 #16a34a}
+.choice.wrong{background:#ffe1e1;border-color:#ef4444;box-shadow:0 4px 0 #ef4444;opacity:.85}
+.choice:disabled{cursor:default}
+
+/* figures */
+.figrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end}
+.figbox{display:flex;flex-direction:column;align-items:center;background:#f8f5ff;border:3px solid #ddd6fe;border-radius:14px;padding:8px 12px 4px}
+.figlab{font-size:clamp(13px,1.9vw,16px);font-weight:bold;color:#5b21b6;margin-top:4px}
+svg.fig{max-width:100%;height:auto;display:block}
+.gsvg{max-width:100%;height:auto;max-height:230px}
+
+/* build grid */
+.gridwrap{display:flex;justify-content:center}
+.bgrid{display:grid;gap:3px;background:#c4b5fd;padding:3px;border-radius:10px}
+.cell{width:var(--cs,40px);height:var(--cs,40px);background:#fff;border-radius:6px;border:0;padding:0;box-shadow:none}
+.cell.on{background:linear-gradient(135deg,#f472b6,#db2777)}
+.cell.miss{outline:4px dashed #16a34a;outline-offset:-4px;background:#dcfce7}
+.cell.extra{outline:4px solid #ef4444;outline-offset:-4px}
+.cell.right{background:linear-gradient(135deg,#4ade80,#16a34a)!important}
+.checkrow{display:flex;justify-content:center;gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.counter{font-weight:bold;font-size:clamp(16px,2.4vw,20px);color:#4a2a8a;background:#ede9fe;border-radius:999px;padding:6px 14px}
+.tpwrap{display:flex;justify-content:center}
+.tpwrap svg{max-width:100%;height:auto}
+.tpwrap .slot{cursor:pointer}
+.tpwrap .stick{display:none}
+.tpwrap .slot.on .stick{display:inline}
+.tpwrap .slot.on .ghost{display:none}
+.tpwrap .slot.miss .ghost{stroke:#16a34a;stroke-dasharray:none;stroke-width:8}
+.tpwrap .slot.extra .stick{stroke:#ef4444}
+.tpwrap .slot.right .stick{stroke:#16a34a}
+
+/* feedback */
+.feedback{margin-top:10px;border-radius:18px;padding:12px 14px;text-align:center;flex:0 0 auto}
+.feedback.good{background:linear-gradient(135deg,#fff6b7,#ffd36e)}
+.feedback.oops{background:linear-gradient(135deg,#e0f2ff,#c9e6ff)}
+.fb-title{font-size:clamp(20px,3.6vw,30px);font-weight:bold;margin-bottom:4px}
+.fb-text{font-size:clamp(15px,2.4vw,20px);line-height:1.4;margin-bottom:8px;text-align:left}
+.fb-ans{font-weight:bold;color:#14532d;background:rgba(255,255,255,.7);border-radius:12px;padding:6px 10px;margin-bottom:8px;font-size:clamp(16px,2.4vw,21px)}
+
+/* end */
+#end{align-items:center;justify-content:center;text-align:center;gap:8px;overflow:hidden}
+#end h1{flex:0 0 auto;margin-top:4px}
+#end .card{background:rgba(255,255,255,.94);border-radius:26px;padding:16px 18px;max-width:640px;width:100%;box-shadow:0 10px 28px rgba(80,40,120,.2);overflow:auto;flex:0 1 auto;min-height:0;max-height:100%}
+.sum-score{font-size:clamp(40px,8vw,64px);font-weight:bold;color:#db2777;margin:4px 0}
+.sum-stars{font-size:clamp(22px,4vw,34px);margin:4px 0;overflow-wrap:anywhere}
+.sum-text{font-size:clamp(16px,2.5vw,20px);line-height:1.35;margin:8px 0}
+.misslist{text-align:left;margin:8px 0 0;padding:0;list-style:none}
+.misslist li{background:#fdf2f8;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:clamp(14px,2vw,17px);line-height:1.3}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:640px;flex:0 0 auto;padding-bottom:4px}
+.confetti{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall 1.6s linear forwards;z-index:50}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes pop{0%{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.4) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
+.star-pop{display:inline-block;animation:pop .7s ease}
+
+@media (orientation:landscape){
+  .qscroll.two{display:grid;grid-template-columns:40% 1fr;column-gap:14px;grid-template-rows:auto auto auto 1fr auto;align-content:start}
+  .qscroll.two>.qhead,.qscroll.two>.question,.qscroll.two>.hintbox,.qscroll.two>.feedback{grid-column:1/-1}
+  .qscroll.two>#qVisual{grid-column:1;grid-row:4;align-self:start}
+  .qscroll.two>#qBody{grid-column:2;grid-row:4;align-self:start}
+  .qscroll.two>.feedback{grid-row:5}
+  .topics{grid-template-columns:repeat(3,1fr)}
+  .bigs{grid-template-columns:1fr 1fr}
+  .choices.two{grid-template-columns:1fr 1fr}
+}
+@media (orientation:portrait){
+  .topics{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-height:700px){
+  h1{font-size:clamp(22px,4vw,34px)}
+  .keypad{grid-template-columns:repeat(3,76px);gap:6px}
+  .key{min-height:48px}
+  .chip,.fld{min-height:48px}
+}
+</style>
+</head>
+<body>
+<section id="start" class="screen on">
+  <div class="head">
+    <div class="emoji-row">🔢 🧩 🔁 📊 🕵️</div>
+    <h1>Vera's Patterns Review</h1>
+    <p class="sub">Practise for your patterns test on Tuesday, Dec 1! 🌟</p>
+    <div class="pills">
+      <div class="pill">⭐ Stars: <span id="starCount">0</span></div>
+      <div class="pill">🏆 Best test: <span id="bestScore">—</span></div>
+    </div>
+  </div>
+  <div class="menu">
+    <div class="topics" id="topics"></div>
+    <div class="bigs">
+      <button class="bigmode" id="mFull">📝 Full Test Practice<small>20 mixed questions, like a practice test</small></button>
+      <button class="bigmode" id="mMiss">🔁 Practise my missed questions<small id="missHint">Questions you missed will show up here</small></button>
+    </div>
+  </div>
+  <div class="links">
+    <a class="homelink" href="printable.html">🖨️ Printable worksheet</a>
+    <a class="homelink" href="../">🏠 All games</a>
+  </div>
+</section>
+
+<section id="play" class="screen">
+  <div class="top">
+    <button class="btn home" id="homeBtn" aria-label="Back to menu">🏠</button>
+    <div class="mid">
+      <div id="qNum">Question 1 of 8</div>
+      <div class="progress"><div class="bar" id="qBar"></div></div>
+    </div>
+    <span class="pill">⭐ <span id="playStars">0</span></span>
+  </div>
+  <div class="qscroll" id="qscroll">
+    <div class="qhead">
+      <span class="tag" id="topicTag">Patterns</span>
+      <button class="btn hint hidden" id="hintBtn">💡 Hint</button>
+    </div>
+    <div class="question" id="qText"></div>
+    <div class="hintbox hidden" id="hintBox"></div>
+    <div id="qVisual"></div>
+    <div id="qBody"></div>
+    <div class="feedback hidden" id="feedback">
+      <div class="fb-title" id="fbTitle"></div>
+      <div class="fb-ans hidden" id="fbAns"></div>
+      <div class="fb-text" id="fbText"></div>
+      <button class="btn next" id="nextBtn">Next ➡</button>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="screen">
+  <h1 id="endTitle">Great job, Vera! 🎉</h1>
+  <div class="card">
+    <div class="sum-score" id="endScore">0/20</div>
+    <div class="sum-stars" id="endStars"></div>
+    <div class="sum-text" id="endText"></div>
+    <ul class="misslist" id="endMiss"></ul>
+  </div>
+  <div class="endbtns">
+    <button class="btn next" id="againBtn">🔁 Play again</button>
+    <button class="btn" id="missBtn" style="background:linear-gradient(135deg,#fb923c,#ea580c)">🔁 Practise missed</button>
+    <button class="btn home" id="menuBtn">🏠 Menu</button>
+  </div>
+</section>
+<script>
+"use strict";
+var KEY = "patterns-review";
+var params = new URLSearchParams(location.search);
+var CHEERS = [
+  "Amazing, Vera!! 🎉","You got it!! 🌟","Super star! 💖","Brilliant! 🏆","Yay, so smart! 🦄","Wow, nice work! 🎈","Fantastic! 🌈","You're on fire! 🔥"
+];
+var OOPS = [
+  "Almost! Let's look together 💛","Good try! Here's how it works 🌈","Oops, that's a tricky one! 💪","Nice try, Vera! Let's learn it 🧠"
+];
+var TOPICS = [
+  {id:"next", name:"Next Number", emoji:"🔢", cls:"t-next"},
+  {id:"rule", name:"Pattern Rules", emoji:"🧩", cls:"t-rule"},
+  {id:"rg", name:"Repeating or Growing?", emoji:"🔁", cls:"t-rg"},
+  {id:"table", name:"Tables That Skip Terms", emoji:"📊", cls:"t-table"},
+  {id:"build", name:"Build the Next Figure", emoji:"🧱", cls:"t-build"},
+  {id:"mistake", name:"Spot the Mistake", emoji:"🕵️", cls:"t-mistake"}
+];
+var FULL_MIX = {next:3, rule:3, rg:3, table:6, build:2, mistake:3};
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function shuffle(arr){ arr = arr.slice(); for (var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+function topicById(id){ for (var i=0;i<TOPICS.length;i++) if (TOPICS[i].id===id) return TOPICS[i]; return TOPICS[0]; }
+function qById(id){ for (var i=0;i<QUESTIONS.length;i++) if (QUESTIONS[i].id===id) return QUESTIONS[i]; return null; }
+function abs(n){ return Math.abs(n); }
+
+/* ---------- sequences: computed from a rule ---------- */
+function genSeq(r){
+  var out=[r.a];
+  for (var i=1;i<r.n;i++){
+    var p=out[i-1];
+    if (r.t==="add") out.push(p+r.d);
+    else if (r.t==="mul") out.push(p*r.m);
+    else out.push(p + r.d0 + r.dd*(i-1));
+  }
+  return out;
+}
+function ruleText(r){
+  if (r.t==="add") return "Start at "+r.a+", "+(r.d>0?"add ":"subtract ")+abs(r.d)+" each time";
+  if (r.t==="mul") return "Start at "+r.a+", "+(r.m===2?"double each time (× 2)":"multiply by "+r.m+" each time");
+  return "Start at "+r.a+", add "+r.d0+", then "+(r.d0+r.dd)+", then "+(r.d0+2*r.dd)+" …";
+}
+function seqChips(seq, blankIdx, tag, extraClass){
+  var h='<div class="seq">';
+  for (var i=0;i<seq.length;i++){
+    if (i===blankIdx) h+='<div class="fld" data-f="0" role="button" aria-label="answer">&nbsp;</div>';
+    else if (tag==="button") h+='<button class="chip '+(extraClass||"")+'" data-i="'+i+'">'+esc(seq[i])+'</button>';
+    else h+='<div class="chip">'+esc(seq[i])+'</div>';
+    if (i<seq.length-1) h+='<span class="note" style="font-size:22px">,</span>';
+  }
+  return h+'</div>';
+}
+
+/* ---------- figures (cells) ---------- */
+function cellsFor(kind, n){
+  var c=[], i, j;
+  if (kind==="cross"){ for (i=0;i<=2*n;i++){ c.push([i,n]); if (i!==n) c.push([n,i]); } }
+  else if (kind==="cross0"){ var a=n-1; for (i=0;i<=2*a;i++){ c.push([i,a]); if (i!==a) c.push([a,i]); } }
+  else if (kind==="L"){ for (i=0;i<n;i++) c.push([i,0]); for (j=0;j<=n;j++) c.push([n,j]); }
+  else if (kind==="cols3"){ for (i=0;i<3;i++) for (j=0;j<n;j++) c.push([i,j]); }
+  else if (kind==="stairs"){ for (i=0;i<n;i++) for (j=0;j<=i;j++) c.push([i,j]); }
+  else if (kind==="tilerows"){ for (j=0;j<=n;j++) c.push([0,j]); for (j=0;j<n;j++) c.push([1,j]); }
+  return c;
+}
+function cellsSVG(cells, shape, u, color){
+  var mr=0, mc=0;
+  cells.forEach(function(p){ if (p[0]>mr) mr=p[0]; if (p[1]>mc) mc=p[1]; });
+  var W=(mc+1)*u, H=(mr+1)*u;
+  var s='<svg class="fig" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img">';
+  cells.forEach(function(p){
+    if (shape==="dot") s+='<circle class="cnt" cx="'+(p[1]*u+u/2)+'" cy="'+(p[0]*u+u/2)+'" r="'+(u*0.36)+'" fill="'+color+'"/>';
+    else s+='<rect class="cnt" x="'+(p[1]*u+1)+'" y="'+(p[0]*u+1)+'" width="'+(u-2)+'" height="'+(u-2)+'" rx="3" fill="'+color+'" stroke="#fff" stroke-width="1"/>';
+  });
+  return s+'</svg>';
+}
+/* toothpick squares in a row: figure n = n squares */
+function tpSegs(n, s){
+  var segs=[], i;
+  for (i=0;i<n;i++){ segs.push([i*s,0,(i+1)*s,0]); segs.push([i*s,s,(i+1)*s,s]); }
+  for (i=0;i<=n;i++) segs.push([i*s,0,i*s,s]);
+  return segs;
+}
+function tpSVG(n, s){
+  var pad=8, W=n*s+pad*2, H=s+pad*2, h='<svg class="fig" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img">';
+  tpSegs(n,s).forEach(function(g){
+    h+='<line class="cnt" x1="'+(g[0]+pad)+'" y1="'+(g[1]+pad)+'" x2="'+(g[2]+pad)+'" y2="'+(g[3]+pad)+'" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>';
+  });
+  return h+'</svg>';
+}
+function figBox(svg, n){ return '<div class="figbox">'+svg+'<div class="figlab">Figure '+n+'</div></div>'; }
+var FIGDRAW = {
+  L:function(n){ return cellsSVG(cellsFor("L",n),"dot",20,"#7c3aed"); },
+  cross:function(n){ return cellsSVG(cellsFor("cross",n),"sq",20,"#db2777"); },
+  cross0:function(n){ return cellsSVG(cellsFor("cross0",n),"sq",20,"#db2777"); },
+  cols3:function(n){ return cellsSVG(cellsFor("cols3",n),"sq",20,"#0ea5e9"); },
+  stairs:function(n){ return cellsSVG(cellsFor("stairs",n),"sq",22,"#16a34a"); },
+  tilerows:function(n){ return cellsSVG(cellsFor("tilerows",n),"sq",22,"#f59e0b"); },
+  tp:function(n){ return tpSVG(n,34); }
+};
+function figCount(kind, n){
+  if (kind==="tp") return tpSegs(n,1).length;
+  return cellsFor(kind,n).length;
+}
+function figRow(kind, from, to){
+  var h='<div class="figrow">';
+  for (var n=from;n<=to;n++) h+=figBox(FIGDRAW[kind](n), n);
+  return h+'</div>';
+}
+
+/* ---------- repeating / growing items ---------- */
+var COL={red:"#ef4444",blue:"#3b82f6",green:"#22c55e",yellow:"#f59e0b",purple:"#a855f7"};
+function S(s,c,z){ return {s:s,c:c||"blue",z:z||"big"}; }
+function N(n){ return {n:n}; }
+function itemKey(it){ return it.n!==undefined ? "n"+it.n : it.s+"|"+it.c+"|"+it.z; }
+function corePeriod(items){
+  for (var k=1;k<=items.length;k++){
+    var ok=true;
+    for (var i=0;i<items.length;i++) if (itemKey(items[i])!==itemKey(items[i%k])){ ok=false; break; }
+    if (ok) return k;
+  }
+  return items.length;
+}
+function varyingAttrs(items){
+  var k=corePeriod(items), core=items.slice(0,k), out=[];
+  [["shape","s"],["colour","c"],["size","z"]].forEach(function(a){
+    var seen={}; core.forEach(function(it){ seen[it[a[1]]]=1; });
+    if (Object.keys(seen).length>1) out.push(a[0]);
+  });
+  return out;
+}
+function attrText(items){
+  var v=varyingAttrs(items), t=v.length+" attribute"+(v.length===1?"":"s")+": ";
+  if (v.length===1) return t+v[0];
+  if (v.length===2) return t+v[0]+" and "+v[1];
+  return t+v[0]+", "+v[1]+" and "+v[2];
+}
+function itemName(it, vary){
+  if (it.n!==undefined) return String(it.n);
+  var parts=[];
+  if (vary.indexOf("size")>-1) parts.push(it.z==="big"?"big":"small");
+  if (vary.indexOf("colour")>-1) parts.push(it.c);
+  parts.push(it.s);
+  return parts.join(" ");
+}
+function coreText(items){
+  var k=corePeriod(items), vary=varyingAttrs(items);
+  return items.slice(0,k).map(function(it){ return itemName(it, vary); }).join(", ");
+}
+function itemsSVG(items){
+  var u=52, W=items.length*u+8, h='<svg class="fig" viewBox="0 0 '+W+' 60" width="'+W+'" height="60" role="img">';
+  items.forEach(function(it,i){
+    var cx=i*u+u/2+4, cy=30;
+    if (it.n!==undefined){ h+='<text x="'+cx+'" y="40" text-anchor="middle" font-size="30" font-weight="bold" font-family="Arial" fill="#3b2a8a">'+it.n+'</text>'; return; }
+    var r = it.z==="big" ? 21 : 12, f=COL[it.c];
+    if (it.s==="circle") h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+f+'"/>';
+    else if (it.s==="square") h+='<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" rx="3" fill="'+f+'"/>';
+    else if (it.s==="triangle") h+='<polygon points="'+cx+','+(cy-r)+' '+(cx+r*1.1)+','+(cy+r*0.85)+' '+(cx-r*1.1)+','+(cy+r*0.85)+'" fill="'+f+'"/>';
+    else if (it.s==="star"){
+      var pts=[]; for (var q=0;q<10;q++){ var rad=(q%2?r*0.45:r*1.15), ang=-Math.PI/2+q*Math.PI/5; pts.push((cx+rad*Math.cos(ang)).toFixed(1)+","+(cy+rad*Math.sin(ang)).toFixed(1)); }
+      h+='<polygon points="'+pts.join(" ")+'" fill="'+f+'"/>';
+    }
+  });
+  return h+'</svg>';
+}
+function repeat(core, times){ var o=[]; for (var i=0;i<times;i++) o=o.concat(core); return o; }
+
+/* ---------- mini graphs ---------- */
+function graphSVG(o){
+  var W=380,H=250,L=52,R=14,T=o.title?34:14,B=o.xl?52:30;
+  var pw=W-L-R, ph=H-T-B;
+  function X(x){ return L+x/o.xmax*pw; }
+  function Y(y){ return T+ph-y/o.ymax*ph; }
+  var s='<svg class="gsvg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" font-family="Arial">';
+  var y,x;
+  for (y=0;y<=o.ymax;y+=o.ystep){ s+='<line x1="'+L+'" y1="'+Y(y)+'" x2="'+(W-R)+'" y2="'+Y(y)+'" stroke="#ddd6fe" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(y)+4)+'" text-anchor="end" font-size="12" fill="#444">'+y+'</text>'; }
+  for (x=0;x<=o.xmax;x++){ s+='<line x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+ph)+'" stroke="#ede9fe" stroke-width="1"/><text x="'+X(x)+'" y="'+(T+ph+16)+'" text-anchor="middle" font-size="12" fill="#444">'+x+'</text>'; }
+  s+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ph)+'" stroke="#333" stroke-width="2"/><line x1="'+L+'" y1="'+(T+ph)+'" x2="'+(W-R)+'" y2="'+(T+ph)+'" stroke="#333" stroke-width="2"/>';
+  if (o.mode==="bars") o.pts.forEach(function(p){ s+='<rect x="'+(X(p[0])-14)+'" y="'+Y(p[1])+'" width="28" height="'+(T+ph-Y(p[1]))+'" fill="#f472b6" stroke="#be185d"/>'; });
+  if (o.mode==="line"){
+    s+='<polyline fill="none" stroke="#7c3aed" stroke-width="3" points="'+o.pts.map(function(p){ return X(p[0])+","+Y(p[1]); }).join(" ")+'"/>';
+    o.pts.forEach(function(p){ s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5" fill="#7c3aed"/>'; });
+  }
+  if (o.title) s+='<text x="'+(W/2)+'" y="20" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">'+esc(o.title)+'</text>';
+  if (o.xl) s+='<text x="'+(L+pw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">'+esc(o.xl)+'</text>';
+  if (o.yl) s+='<text transform="translate(14,'+(T+ph/2)+') rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">'+esc(o.yl)+'</text>';
+  return s+'</svg>';
+}
+/* ---------- question builders ---------- */
+var QUESTIONS = [];
+function add(q){ QUESTIONS.push(q); }
+
+function mkNext(id, rule, blank, expect, inTest){
+  var seq=genSeq(rule), b=(blank==null?seq.length-1:blank), ans=seq[b], prev=seq[b-1], expl, hint;
+  if (rule.t==="add"){
+    var up=rule.d>0;
+    expl="Each number "+(up?"goes up":"goes down")+" by "+abs(rule.d)+". So "+prev+" "+(up?"+":"−")+" "+abs(rule.d)+" = "+ans+".";
+    hint=(up?"Check the jump between two neighbours: "+seq[1]+" − "+seq[0]+" = "+(seq[1]-seq[0])+".":"Check how much it goes down each step: "+seq[0]+" → "+seq[1]+" is "+abs(seq[1]-seq[0])+" less.")+" Use the same jump again!";
+  } else if (rule.t==="mul"){
+    expl="Each number is double the one before it. So "+prev+" × 2 = "+ans+".";
+    hint="How do you get from "+seq[0]+" to "+seq[1]+"? And from "+seq[1]+" to "+seq[2]+"? Do the same again!";
+  } else {
+    var j=ans-prev, jumps=[]; for (var i=1;i<b;i++) jumps.push("+"+(seq[i]-seq[i-1]));
+    expl="The jumps get bigger by 1 each time: "+jumps.join(", ")+", then +"+j+". So "+prev+" + "+j+" = "+ans+".";
+    hint="The jump is not the same each time. Check each jump: "+jumps.join(", ")+" … what comes next?";
+  }
+  add({id:id, topic:"next", type:"num", inTest:!!inTest,
+    q: blank==null||b===seq.length-1 ? "What number comes next?" : "Find the missing number.",
+    visual: seqChips(seq, b), answers:[ans], expect:expect, hint:hint, explain:expl,
+    meta:{rule:rule, seq:seq, blank:b}});
+}
+mkNext("n1",{t:"add",a:5,d:4,n:5},null,[21],true);
+mkNext("n2",{t:"add",a:100,d:3,n:5},null,[112]);
+mkNext("n3",{t:"add",a:50,d:-5,n:5},null,[30],true);
+mkNext("n4",{t:"mul",a:1,m:2,n:6},null,[32],true);
+mkNext("n5",{t:"inc",a:4,d0:1,dd:1,n:5},null,[14]);
+mkNext("n6",{t:"mul",a:3,m:2,n:5},null,[48]);
+mkNext("n7",{t:"add",a:6,d:4,n:5},2,[14]);
+mkNext("n8",{t:"inc",a:2,d0:1,dd:1,n:6},null,[17],true);
+
+/* pattern rules */
+function mkRuleSeq(id, rule, wrong, inTest){
+  var seq=genSeq(rule), right=ruleText(rule);
+  var expl="The first number is "+seq[0]+". Each number changes by "+(rule.t==="mul"?"doubling":(rule.d>0?"adding ":"subtracting ")+abs(rule.d||0))+". So the rule is: "+right+".";
+  add({id:id, topic:"rule", type:"mc", inTest:!!inTest,
+    q:"What is the pattern rule?", visual:seqChips(seq,-1),
+    hint:"Find the starting number. Then check the jump between two numbers side by side.",
+    choices:[{t:right,ok:1}].concat(wrong.map(function(w){ return {t:w,ok:0}; })),
+    explain:expl, expect:right, meta:{rule:rule,seq:seq}});
+}
+function mkRuleFig(id, kind, wrong, inTest){
+  var counts=[1,2,3].map(function(n){ return figCount(kind,n); });
+  var rule={t:"add",a:counts[0],d:counts[1]-counts[0],n:3};
+  var right=ruleText(rule);
+  add({id:id, topic:"rule", type:"mc", inTest:!!inTest,
+    q:"Count the pieces in each figure. What is the pattern rule?",
+    visual:figRow(kind,1,3),
+    hint:"Count the pieces in Figure 1, 2 and 3 first. How many more does each figure have?",
+    choices:[{t:right,ok:1}].concat(wrong.map(function(w){ return {t:w,ok:0}; })),
+    explain:"The figures have "+counts.join(", ")+" pieces. Each figure has "+rule.d+" more than the one before, and Figure 1 has "+rule.a+". So the rule is: "+right+".",
+    expect:right, meta:{rule:rule,kind:kind,counts:counts}});
+}
+mkRuleSeq("r1",{t:"add",a:6,d:4,n:4},["Start at 6, add 6 each time","Start at 4, add 6 each time","Start at 6, multiply by 4 each time"],true);
+mkRuleSeq("r2",{t:"add",a:50,d:-6,n:4},["Start at 50, subtract 5 each time","Start at 6, subtract 50 each time","Start at 50, add 6 each time"]);
+mkRuleSeq("r3",{t:"add",a:1,d:3,n:5},["Start at 1, add 4 each time","Start at 3, add 1 each time","Start at 1, multiply by 3 each time"],true);
+mkRuleSeq("r4",{t:"mul",a:2,m:2,n:5},["Start at 2, add 2 each time","Start at 2, add 4 each time","Start at 4, double each time (× 2)"]);
+mkRuleFig("r5","L",["Start at 3, add 3 each time","Start at 2, add 3 each time","Start at 1, add 2 each time"],true);
+mkRuleFig("r6","cross",["Start at 5, add 5 each time","Start at 4, add 5 each time","Start at 1, add 4 each time"]);
+mkRuleFig("r7","tp",["Start at 4, add 4 each time","Start at 3, add 4 each time","Start at 1, add 3 each time"],true);
+mkRuleFig("r8","cols3",["Start at 3, add 2 each time","Start at 3, multiply by 3 each time","Start at 1, add 3 each time"]);
+
+/* repeating or growing */
+function typeChoices(kind){ return [{t:kind==="repeating"?"A repeating pattern":"A growing pattern",ok:1},{t:kind==="repeating"?"A growing pattern":"A repeating pattern",ok:0}]; }
+var R_EXPL="A repeating pattern has a core that repeats again and again. A growing pattern gets bigger or changes by the same rule each time.";
+(function(){
+  var it1=repeat([S("star","yellow"),S("square","yellow")],3);
+  add({id:"g1",topic:"rg",type:"mc",inTest:true,q:"What type of pattern is this?",visual:'<div class="seq">'+itemsSVG(it1)+'</div>',
+    hint:"Does a group of shapes repeat over and over, or does the pattern get bigger?",
+    choices:typeChoices("repeating"),explain:"The star and square repeat again and again, so it is a repeating pattern. The part that repeats is the core.",expect:"repeating"});
+  var gseq=genSeq({t:"add",a:2,d:2,n:5});
+  add({id:"g2",topic:"rg",type:"mc",q:"What type of pattern is 2, 4, 6, 8, 10?",visual:seqChips(gseq,-1),
+    hint:"Do the same numbers repeat, or does it keep getting bigger by a rule?",
+    choices:typeChoices("growing"),explain:"The numbers keep growing by adding 2 each time. Nothing repeats, so it is a growing pattern.",expect:"growing"});
+  var it3=repeat([S("square","blue"),S("square","blue"),S("circle","blue")],3);
+  var c3=coreText(it3);
+  add({id:"g3",topic:"rg",type:"mc",inTest:true,q:"What is the core of this pattern?",visual:'<div class="seq">'+itemsSVG(it3)+'</div>',
+    hint:"The core is the shortest group that repeats. Find where the same group starts again.",
+    choices:[{t:c3,ok:1},{t:"square, circle",ok:0},{t:"square, square, circle, square",ok:0},{t:"square, square, circle, circle",ok:0}],
+    explain:"The group “"+c3+"” repeats 3 times. That group is the core.",expect:c3});
+  var it4=repeat([N(1),N(2),N(3)],3), k4=corePeriod(it4);
+  add({id:"g4",topic:"rg",type:"num",q:"How many numbers are in the core?",visual:'<div class="seq">'+itemsSVG(it4)+'</div>',
+    answers:[k4],expect:[3],hint:"Find the shortest group of numbers that repeats. Count what is in that group.",
+    explain:"The core 1, 2, 3 repeats three times. It has "+k4+" numbers."});
+  var it5=repeat([S("circle","red"),S("triangle","red")],3), a5=attrText(it5);
+  add({id:"g5",topic:"rg",type:"mc",inTest:true,q:"How many attributes change in the core, and what are they?",visual:'<div class="seq">'+itemsSVG(it5)+'</div>',
+    hint:"Attributes are things like shape, colour and size. Which one is different in the core?",
+    choices:[{t:a5,ok:1},{t:"1 attribute: colour",ok:0},{t:"1 attribute: size",ok:0},{t:"2 attributes: shape and colour",ok:0}],
+    explain:"Both shapes are red and the same size. Only the shape changes, so there is "+a5+".",expect:a5});
+  var it6=repeat([S("circle","red","big"),S("circle","blue","small")],3), a6=attrText(it6);
+  add({id:"g6",topic:"rg",type:"mc",q:"How many attributes change in the core, and what are they?",visual:'<div class="seq">'+itemsSVG(it6)+'</div>',
+    hint:"Look at shape, colour and size. Which ones are different between the two shapes?",
+    choices:[{t:a6,ok:1},{t:"1 attribute: colour",ok:0},{t:"2 attributes: shape and size",ok:0},{t:"3 attributes: shape, colour and size",ok:0}],
+    explain:"Both are circles, so the shape stays the same. The colour (red, blue) and the size (big, small) change. That is "+a6+".",expect:a6});
+  var it7=repeat([S("circle","red","big"),S("triangle","blue","small")],3), k7=varyingAttrs(it7).length;
+  add({id:"g7",topic:"rg",type:"num",inTest:true,q:"How many attributes (shape, colour, size) change in the core?",visual:'<div class="seq">'+itemsSVG(it7)+'</div>',
+    answers:[k7],expect:[3],hint:"Compare the big red circle with the small blue triangle. Check shape, then colour, then size.",
+    explain:"The shape, the colour and the size are all different, so "+k7+" attributes change."});
+  var it8=repeat([N(3),N(5)],4), c8=coreText(it8);
+  add({id:"g8",topic:"rg",type:"mc",q:"What is the core of 3, 5, 3, 5, 3, 5, 3, 5?",visual:'<div class="seq">'+itemsSVG(it8)+'</div>',
+    hint:"Find the shortest group of numbers that repeats.",
+    choices:[{t:c8,ok:1},{t:"3, 5, 3",ok:0},{t:"5, 3, 5",ok:0},{t:"3, 3, 5, 5",ok:0}],
+    explain:"The numbers “"+c8+"” repeat 4 times, so that is the core.",expect:c8});
+  add({id:"g9",topic:"rg",type:"mc",inTest:false,q:"What type of pattern is shown by these figures?",visual:figRow("cols3",1,4),
+    hint:"Is the same group of shapes repeating, or is each figure bigger than the last?",
+    choices:typeChoices("growing"),explain:"Each figure has one more column of tiles, so the figures get bigger. It is a growing pattern.",expect:"growing"});
+})();
+
+/* tables that skip terms */
+function mkTable(id, a, d, shown, ask, expect, inTest){
+  function v(t){ return a + d*(t-1); }
+  var terms=shown.concat(ask).sort(function(x,y){ return x-y; });
+  var answers=ask.map(v);
+  var up=d>0, dv=abs(d), op=up?"+":"−", word=up?"goes up":"goes down";
+  var ruleLine;
+  var pair=null; for (var i=0;i<shown.length-1;i++){ if (shown[i+1]===shown[i]+1){ pair=[shown[i],shown[i+1]]; break; } }
+  if (pair) ruleLine="Look at neighbours: term "+pair[0]+" is "+v(pair[0])+" and term "+pair[1]+" is "+v(pair[1])+", so the value "+word+" by "+dv+" for each term.";
+  else {
+    var t1=shown[0], t2=shown[1], gs=t2-t1;
+    ruleLine="Terms "+t1+" and "+t2+" are "+gs+" steps apart and the value "+word+" by "+abs(v(t2)-v(t1))+" ("+v(t1)+" → "+v(t2)+"). "+gs+" steps = "+abs(v(t2)-v(t1))+", so each step "+word+" by "+dv+".";
+  }
+  /* known list for step counts */
+  var known=shown.slice(), steps=[], calc=[];
+  ask.slice().sort(function(x,y){ return x-y; }).forEach(function(t){
+    var p=-1; known.forEach(function(k){ if (k<t && k>p) p=k; });
+    var n=t-p, cnt=[]; for (var k2=p+1;k2<=t;k2++) cnt.push(k2);
+    steps.push("Term "+t+" is "+n+" step"+(n===1?"":"s")+" after term "+p+(n>1&&n<=5?" (count: "+cnt.join(", ")+")":"")+".");
+    calc.push(n===1 ? "Term "+t+": "+v(p)+" "+op+" "+dv+" = "+v(t)+"."
+      : "Term "+t+": "+n+" steps × "+dv+" = "+(n*dv)+", and "+v(p)+" "+op+" "+(n*dv)+" = "+v(t)+".");
+    known.push(t);
+  });
+  var h='<table class="vt"><tr><th>Term</th>'; terms.forEach(function(t){ h+='<td>'+t+'</td>'; });
+  h+='</tr><tr><th>Value</th>'; var fi=0;
+  terms.forEach(function(t){ if (ask.indexOf(t)>-1){ h+='<td class="fld" data-f="'+ask.indexOf(t)+'">&nbsp;</td>'; fi++; } else h+='<td>'+v(t)+'</td>'; });
+  h+='</tr></table><div class="note">The rule stays the same all the way along. Count the steps between terms!</div>';
+  var txt = ask.length>1 ? "Fill in the table. Find the value of term "+ask[0]+" and term "+ask[1]+"." : "Find the value of term "+ask[0]+".";
+  add({id:id,topic:"table",type:"num",inTest:!!inTest,q:txt,visual:h,answers:answers,expect:expect,
+    hint:"Rule: "+ruleLine+" Now count the gaps. "+steps.join(" "),
+    explain:"Rule: "+ruleLine+" "+calc.join(" "),
+    meta:{a:a,d:d,shown:shown,ask:ask}});
+}
+mkTable("t1",6,5,[1,2,3],[4,8],[21,41],true);
+mkTable("t2",0,2,[1,3,5],[6,7],[10,12],true);
+mkTable("t3",4,3,[1,2,3],[4,6],[13,19]);
+mkTable("t4",5,5,[1,2,3],[5,10],[25,50]);
+mkTable("t5",4,3,[2,4,6],[7,8],[22,25],true);
+mkTable("t6",2,4,[1,3,5],[6,7],[22,26],true);
+mkTable("t7",5,3,[1,2,4],[5,7],[17,23]);
+mkTable("t8",7,4,[1,3,4],[2,6],[11,27],true);
+mkTable("t9",50,-5,[1,2,3],[5,8],[30,15]);
+mkTable("t10",8,6,[1,2,3],[6],[38]);
+mkTable("t11",5,4,[2,4,6],[7,8],[29,33],true);
+mkTable("t12",3,3,[1,3,5],[6,7],[18,21]);
+(function(){
+  var seq=[5,6,7,8];
+  add({id:"t13",topic:"table",type:"num",inTest:true,q:"How many steps are there from term 5 to term 8?",
+    visual:'<div class="caplab">Term</div>'+seqChips(seq,-1)+'<div class="note">→ → →  Count the jumps between the numbers!</div>',
+    answers:[8-5],expect:[3],hint:"Count the jumps, not the numbers. From 5 to 6 is one jump. Keep going to 8!",
+    explain:"5 → 6, 6 → 7, 7 → 8 is 3 steps. You can also do 8 − 5 = 3. (Counting the numbers 5, 6, 7, 8 gives 4, but that is one too many!)"});
+})();
+
+/* build the next figure */
+function mkGrid(id, kind, n, rows, cols, from, to, expl, inTest){
+  var target=cellsFor(kind,n), counts=[]; for (var i=from;i<=to;i++) counts.push(figCount(kind,i));
+  add({id:id,topic:"build",type:"grid",inTest:!!inTest,
+    q:"Tap the squares to draw Figure "+n+". Then tap Check.",
+    visual:figRow(kind,from,to)+'<div class="note">Figure '+n+' has how many squares? Work it out, then draw it.</div>',
+    rows:rows,cols:cols,target:target,
+    hint:"Count the squares in Figure "+from+", "+(from+1)+" and "+to+": "+counts.join(", ")+". How many more does each figure add?",
+    explain:expl,expect:target.length,meta:{kind:kind,n:n}});
+}
+mkGrid("b1","cross",4,9,9,1,3,"Figure 1 has 5 squares and each figure adds 4 more (one on the end of each arm): 5, 9, 13, 17. Figure 4 has 17 squares: 4 in each arm plus 1 in the middle.",true);
+mkGrid("b2","cross0",4,7,7,1,3,"The figures have 1, 5, 9 squares, so each figure adds 4 more. Figure 4 has 9 + 4 = 13 squares: 3 in each arm plus 1 in the middle.");
+mkGrid("b3","stairs",4,5,5,1,3,"The figures have 1, 3, 6 squares. Row 1 has 1 square, row 2 has 2, row 3 has 3, so row 4 has 4. Figure 4 has 1 + 2 + 3 + 4 = 10 squares.",true);
+mkGrid("b5","tilerows",4,3,6,1,3,"The figures have 3, 5, 7 squares. The top row is 1 longer than the bottom row. Figure 4 has 5 squares on top and 4 on the bottom: 9 squares. That is 2 more each time.");
+(function(){
+  var n=4, segs=tpSegs(n,1);
+  add({id:"b4",topic:"build",type:"tp",inTest:true,q:"Tap the toothpicks to build Figure 4 (4 squares in a row). Then tap Check.",
+    visual:figRow("tp",1,3)+'<div class="note">Figure 1 uses 4 toothpicks, Figure 2 uses 7, Figure 3 uses 10.</div>',
+    n:n,segs:segs.length,expect:13,hint:"Each new square adds 3 toothpicks. Figure 3 has 10, so Figure 4 has 10 + 3 = 13.",
+    explain:"Each new square shares one side with the last square, so it only needs 3 more toothpicks. 4, 7, 10, 13. Figure 4 needs 13 toothpicks (3 × 4 + 1)."});
+  var ans6=figCount("tp",6);
+  add({id:"b6",topic:"build",type:"num",inTest:false,q:"How many toothpicks does Figure 6 need?",
+    visual:figRow("tp",1,3)+'<div class="note">Figure 1: 4 toothpicks · Figure 2: 7 · Figure 3: 10</div>',
+    answers:[ans6],expect:[19],hint:"The pattern adds 3 each time. Keep counting: 4, 7, 10, … up to Figure 6.",
+    explain:"Figure 4 = 13, Figure 5 = 16, Figure 6 = 19. Or use the rule: 3 × 6 + 1 = 19."});
+})();
+
+/* spot the mistake */
+function mkPickSeq(id, rule, wrongIdx, wrongVal, text, expl, hint, inTest){
+  var seq=genSeq(rule).slice(); seq[wrongIdx]=wrongVal;
+  var h='<div class="seq">';
+  seq.forEach(function(x,i){ h+='<button class="chip" data-pick="1" data-ok="'+(i===wrongIdx?1:0)+'">'+x+'</button>'+(i<seq.length-1?'<span class="note" style="font-size:22px">,</span>':''); });
+  h+='</div><div class="note">Tap the number that is wrong.</div>';
+  add({id:id,topic:"mistake",type:"pick",inTest:!!inTest,q:text,visual:h,hint:hint,explain:expl,expect:wrongVal,meta:{rule:rule,seq:seq,wrongIdx:wrongIdx}});
+}
+mkPickSeq("m1",{t:"add",a:5,d:5,n:5},3,21,"Sam says this pattern adds 5 each time. One number is wrong.","The pattern should be 5, 10, 15, 20, 25. After 15 you add 5 to get 20, not 21.","Check the jump from each number to the next one. Which jump is not 5?",true);
+mkPickSeq("m2",{t:"add",a:100,d:-10,n:5},3,75,"This pattern should go down by 10 each time. One number is wrong.","The pattern should be 100, 90, 80, 70, 60. After 80, subtract 10 to get 70, not 75.","Check how much it goes down each time. Which jump is not 10?");
+(function(){
+  var rule={t:"add",a:4,d:4,n:6}, vals=genSeq(rule), shownVals=vals.slice(); shownVals[4]=22;
+  var h='<table class="vt"><tr><th>Term</th>'; for (var i=0;i<6;i++) h+='<td>'+(i+1)+'</td>';
+  h+='</tr><tr><th>Value</th>'; shownVals.forEach(function(x,i){ h+='<td class="pick"><button class="tdb" data-pick="1" data-ok="'+(i===4?1:0)+'">'+x+'</button></td>'; });
+  h+='</tr></table><div class="note">Tap the value that is wrong.</div>';
+  add({id:"m4",topic:"mistake",type:"pick",inTest:true,q:"This table adds 4 each term. One value is wrong.",visual:h,
+    hint:"Start at 4 and keep adding 4. Check each value as you go.",
+    explain:"The values should be 4, 8, 12, 16, 20, 24. Term 5 should be 20 (16 + 4), not 22.",expect:22,meta:{rule:rule,shown:shownVals,wrongIdx:4}});
+})();
+add({id:"m3",topic:"mistake",type:"mc",inTest:true,q:"Ben says the rule for this pattern is “start at 2, add 2 each time.” Is he right?",
+  visual:seqChips([2,4,8,16,32],-1),hint:"Try Ben's rule: 2 + 2 = 4. Now try 4 + 2. Does it match the next number?",
+  choices:[{t:"No. The numbers double each time (× 2).",ok:1},{t:"Yes, Ben is right.",ok:0},{t:"No. The rule is add 4 each time.",ok:0},{t:"No. The rule is start at 4, add 2 each time.",ok:0}],
+  explain:"Ben's rule works for the first jump (2 + 2 = 4), but 4 + 2 = 6, not 8. The numbers are doubling: 2, 4, 8, 16, 32.",expect:"double"});
+(function(){
+  var h='<table class="vt"><tr><th>Term</th><td>1</td><td>3</td><td>5</td></tr><tr><th>Value</th><td>0</td><td>4</td><td>8</td></tr></table>';
+  add({id:"m5",topic:"mistake",type:"mc",q:"Sam says term 6 is 12 because “the table goes up by 4.” What is his mistake?",visual:h,
+    hint:"The terms are 1, 3, 5. They skip by 2, so one jump in the table is 2 steps.",
+    choices:[{t:"The value goes up by 4 for 2 terms, so only 2 for each term.",ok:1},{t:"Nothing. 12 is right.",ok:0},{t:"He should have subtracted 4 from 8.",ok:0},{t:"The table goes down, not up.",ok:0}],
+    explain:"Term 1 to term 3 is 2 steps and the value goes up by 4. So each step adds 2. Term 6 is 1 step after term 5: 8 + 2 = 10.",expect:"2 per term"});
+})();
+(function(){
+  var pts=[[1,4],[2,7],[3,10],[4,13]];
+  add({id:"m6",topic:"mistake",type:"mc",inTest:true,q:"Maya showed her toothpick pattern with a bar graph, but her teacher asked for a LINE graph. What should she do?",
+    visual:graphSVG({xmax:5,ymax:16,ystep:4,pts:pts,mode:"bars",title:"Toothpicks in Each Figure",xl:"Figure Number",yl:"Toothpicks"}),
+    hint:"A line graph has dots, and the dots are joined by a line.",
+    choices:[{t:"Plot a dot for each pair of numbers and join the dots with a line.",ok:1},{t:"Make the bars wider.",ok:0},{t:"Add more bars.",ok:0},{t:"Nothing. A bar graph is the same as a line graph.",ok:0}],
+    explain:"A line graph uses dots that are joined by a line, which shows how the pattern changes. A bar graph uses bars.",expect:"line"});
+  add({id:"m7",topic:"mistake",type:"mc",q:"Jay drew this line graph of a pattern. What did he forget?",
+    visual:graphSVG({xmax:5,ymax:16,ystep:4,pts:pts,mode:"line"}),
+    hint:"Look at the top of the graph and along both axes. Is there any writing?",
+    choices:[{t:"A title and a label on each axis.",ok:1},{t:"More dots.",ok:0},{t:"A bar for each dot.",ok:0},{t:"Nothing. The graph is finished.",ok:0}],
+    explain:"A good graph needs a title and a label on both axes, so people know what it shows. For example: “Toothpicks in Each Figure”, “Figure Number”, “Toothpicks”.",expect:"title+labels"});
+})();
+/* ---------- progress ---------- */
+function loadProg(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+function saveProg(p){ try { localStorage.setItem(KEY, JSON.stringify(p)); } catch(e){} }
+function getProg(){
+  var p = loadProg();
+  if (!p || typeof p !== "object") p = {};
+  if (typeof p.stars !== "number") p.stars = 0;
+  if (!Array.isArray(p.missed)) p.missed = [];
+  if (typeof p.bestFull !== "number") p.bestFull = -1;
+  return p;
+}
+function addMissed(id){ var p=getProg(); if (p.missed.indexOf(id)===-1) p.missed.push(id); saveProg(p); }
+function clearMissed(id){ var p=getProg(); p.missed=p.missed.filter(function(x){ return x!==id; }); saveProg(p); }
+function addStar(){ var p=getProg(); p.stars++; saveProg(p); updatePills(); }
+function updatePills(){
+  var p=getProg();
+  $("starCount").textContent=p.stars; $("playStars").textContent=p.stars;
+  $("bestScore").textContent = p.bestFull>=0 ? (p.bestFull+"/20") : "—";
+  var n=p.missed.filter(qById).length;
+  $("mMiss").disabled = n===0;
+  $("missHint").textContent = n===0 ? "Questions you missed will show up here" : (n+" question"+(n===1?"":"s")+" to practise");
+}
+
+var state={mode:"menu",queue:[],index:0,correct:0,answers:[],kind:"topic",topicId:null,locked:false};
+var cur=null;
+function showScreen(id){ ["start","play","end"].forEach(function(s){ $(s).classList.toggle("on", s===id); }); }
+
+function renderMenu(){
+  var box=$("topics"); box.innerHTML="";
+  TOPICS.forEach(function(t){
+    var n=QUESTIONS.filter(function(q){ return q.topic===t.id; }).length;
+    var b=document.createElement("button");
+    b.className="topic "+t.cls; b.setAttribute("data-topic",t.id);
+    b.innerHTML=t.emoji+" "+esc(t.name)+"<small>"+n+" questions</small>";
+    b.addEventListener("click", function(){ startRound("topic", t.id); });
+    box.appendChild(b);
+  });
+  updatePills();
+}
+function buildFull(){
+  var out=[];
+  Object.keys(FULL_MIX).forEach(function(tid){
+    var pool=shuffle(QUESTIONS.filter(function(q){ return q.topic===tid; }));
+    var pref=pool.filter(function(q){ return q.inTest; }), rest=pool.filter(function(q){ return !q.inTest; });
+    out=out.concat(pref.concat(rest).slice(0,FULL_MIX[tid]));
+  });
+  return shuffle(out);
+}
+function startRound(kind, topicId){
+  var list;
+  if (kind==="topic") list=QUESTIONS.filter(function(q){ return q.topic===topicId; });
+  else if (kind==="full") list=buildFull();
+  else if (kind==="missed"){
+    list=getProg().missed.map(qById).filter(Boolean);
+    if (!list.length){ updatePills(); return; }
+  } else list=QUESTIONS.slice();
+  if (kind!=="full") list=shuffle(list);
+  state={mode:"play",queue:list,index:0,correct:0,answers:[],kind:kind,topicId:topicId||null,locked:false};
+  showScreen("play");
+  renderQuestion();
+}
+
+/* ---------- rendering a question ---------- */
+function renderQuestion(){
+  var q=state.queue[state.index], total=state.queue.length;
+  state.locked=false; cur={q:q};
+  $("qNum").textContent="Question "+(state.index+1)+" of "+total;
+  $("qBar").style.width=(state.index/total*100)+"%";
+  var t=topicById(q.topic);
+  $("topicTag").textContent=t.emoji+" "+t.name;
+  $("feedback").classList.add("hidden");
+  $("hintBox").classList.add("hidden"); $("hintBox").textContent="";
+  $("hintBtn").classList.toggle("hidden", !q.hint);
+  $("qText").innerHTML=q.q; $("qText").setAttribute("data-qid",q.id); $("qText").setAttribute("data-type",q.type);
+  $("qscroll").classList.toggle("two", q.type==="grid"||q.type==="tp");
+  $("qVisual").innerHTML=q.visual||""; $("qBody").innerHTML="";
+  $("qscroll").scrollTop=0;
+  if (q.type==="num") renderNum(q);
+  else if (q.type==="mc") renderChoices(q);
+  else if (q.type==="pick") renderPick(q);
+  else if (q.type==="grid") renderGrid(q);
+  else if (q.type==="tp") renderTP(q);
+}
+$("hintBtn").addEventListener("click", function(){
+  var q=cur&&cur.q; if (!q) return;
+  var hb=$("hintBox");
+  if (hb.classList.contains("hidden")){ hb.textContent="💡 "+q.hint; hb.classList.remove("hidden"); }
+  else hb.classList.add("hidden");
+});
+
+/* numbers + keypad */
+function renderNum(q){
+  if (!$("qVisual").querySelector(".fld")){
+    var ar=document.createElement("div"); ar.className="seq"; ar.innerHTML='<span class="note">Answer:</span><div class="fld" data-f="0" role="button" aria-label="answer">&nbsp;</div>';
+    $("qVisual").appendChild(ar);
+  }
+  var flds=Array.prototype.slice.call($("qVisual").querySelectorAll(".fld"));
+  cur.flds=flds; cur.vals=flds.map(function(){ return ""; }); cur.active=0;
+  function paint(){
+    flds.forEach(function(f,i){ f.textContent=cur.vals[i]||"\u00a0"; f.classList.toggle("act", i===cur.active && !state.locked); });
+    var go=$("qBody").querySelector(".key.go"); if (go) go.disabled=cur.vals.some(function(v){ return v===""; });
+  }
+  cur.paint=paint;
+  flds.forEach(function(f,i){ f.addEventListener("click", function(){ if (state.locked) return; cur.active=i; paint(); }); });
+  var kp=document.createElement("div"); kp.className="keypad"; kp.setAttribute("data-keypad","1");
+  ["1","2","3","4","5","6","7","8","9","⌫","0","✓"].forEach(function(k){
+    var b=document.createElement("button");
+    b.className="key"+(k==="⌫"?" del":"")+(k==="✓"?" go":""); b.textContent=k; b.setAttribute("data-k",k);
+    b.addEventListener("click", function(){ pressKey(k); });
+    kp.appendChild(b);
+  });
+  $("qBody").appendChild(kp);
+  paint();
+}
+function pressKey(k){
+  if (state.locked||!cur.flds) return;
+  var i=cur.active, v=cur.vals[i];
+  if (k==="⌫") cur.vals[i]=v.slice(0,-1);
+  else if (k==="✓"){ if (cur.vals.every(function(x){ return x!==""; })) gradeNum(); return; }
+  else if (v.length<3){
+    cur.vals[i]=(v==="0"?"":v)+k;
+    if (cur.flds.length>1 && cur.vals[i].length>=String(cur.q.answers[i]).length){
+      var nx=cur.vals.findIndex(function(x,j){ return j!==i && x===""; }); if (nx>-1) cur.active=nx;
+    }
+  }
+  cur.paint();
+}
+function gradeNum(){
+  var q=cur.q, ok=true;
+  cur.flds.forEach(function(f,i){
+    var good=String(q.answers[i])===cur.vals[i];
+    if (!good){ ok=false; f.innerHTML='<span class="old">'+esc(cur.vals[i])+'</span>'+q.answers[i]; }
+    f.classList.remove("act"); f.classList.add(good?"right":"wrong");
+  });
+  $("qBody").innerHTML="";
+  finish(ok, q.answers.length>1 ? ("Answers: "+q.answers.join(" and ")) : ("Answer: "+q.answers[0]));
+}
+
+/* multiple choice */
+function renderChoices(q){
+  var box=document.createElement("div"); box.className="choices";
+  shuffle(q.choices).forEach(function(c){
+    var b=document.createElement("button"); b.className="choice"; b.textContent=c.t; b.setAttribute("data-ok",c.ok?"1":"0");
+    b.addEventListener("click", function(){
+      if (state.locked) return;
+      var all=box.querySelectorAll(".choice");
+      Array.prototype.forEach.call(all, function(x){ x.disabled=true; if (x.getAttribute("data-ok")==="1") x.classList.add("right"); });
+      if (!c.ok) b.classList.add("wrong");
+      finish(!!c.ok, null);
+    });
+    box.appendChild(b);
+  });
+  $("qBody").appendChild(box);
+}
+/* tap the wrong number */
+function renderPick(q){
+  var els=$("qVisual").querySelectorAll("[data-pick]");
+  Array.prototype.forEach.call(els, function(b){
+    b.addEventListener("click", function(){
+      if (state.locked) return;
+      var ok=b.getAttribute("data-ok")==="1";
+      Array.prototype.forEach.call(els, function(x){
+        x.disabled=true;
+        var cell = x.closest("td")||x;
+        if (x.getAttribute("data-ok")==="1") cell.classList.add("right");
+      });
+      if (!ok) (b.closest("td")||b).classList.add("wrong");
+      finish(ok, null);
+    });
+  });
+}
+
+/* build on a grid */
+function cellSize(rows, cols){
+  var h=window.innerHeight, w=window.innerWidth;
+  var land=w>h, byH=Math.floor((h-(land?330:420))/rows), byW=Math.floor(((land?w*0.55:w)-90)/cols);
+  return Math.max(26, Math.min(46, byH, byW));
+}
+function renderGrid(q){
+  var wrap=document.createElement("div"); wrap.className="gridwrap";
+  var g=document.createElement("div"); g.className="bgrid";
+  g.style.gridTemplateColumns="repeat("+q.cols+",var(--cs))";
+  g.style.setProperty("--cs", cellSize(q.rows,q.cols)+"px");
+  cur.on={}; cur.gridEl=g;
+  for (var r=0;r<q.rows;r++) for (var c=0;c<q.cols;c++){
+    var b=document.createElement("button"); b.className="cell"; b.setAttribute("data-r",r); b.setAttribute("data-c",c);
+    b.setAttribute("aria-label","square row "+(r+1)+" column "+(c+1));
+    (function(b,r,c){ b.addEventListener("click", function(){
+      if (state.locked) return;
+      var k=r+","+c; if (cur.on[k]){ delete cur.on[k]; b.classList.remove("on"); } else { cur.on[k]=1; b.classList.add("on"); }
+      cnt.textContent="Squares: "+Object.keys(cur.on).length;
+    }); })(b,r,c);
+    g.appendChild(b);
+  }
+  wrap.appendChild(g); $("qBody").appendChild(wrap);
+  var row=document.createElement("div"); row.className="checkrow";
+  var cnt=document.createElement("span"); cnt.className="counter"; cnt.id="gcount"; cnt.textContent="Squares: 0";
+  var clr=document.createElement("button"); clr.className="btn home"; clr.textContent="🧹 Clear"; clr.id="clearBtn";
+  clr.addEventListener("click", function(){ if (state.locked) return; cur.on={}; Array.prototype.forEach.call(g.querySelectorAll(".cell"), function(x){ x.classList.remove("on"); }); cnt.textContent="Squares: 0"; });
+  var chk=document.createElement("button"); chk.className="btn next"; chk.textContent="Check ✓"; chk.id="checkBtn";
+  chk.addEventListener("click", function(){
+    if (state.locked) return;
+    var want={}; q.target.forEach(function(p){ want[p[0]+","+p[1]]=1; });
+    var ok=true;
+    Array.prototype.forEach.call(g.querySelectorAll(".cell"), function(x){
+      var k=x.getAttribute("data-r")+","+x.getAttribute("data-c"), on=!!cur.on[k], need=!!want[k];
+      x.disabled=true;
+      if (need&&!on){ x.classList.add("miss"); ok=false; }
+      else if (!need&&on){ x.classList.add("extra"); ok=false; }
+      else if (need&&on) x.classList.add("right");
+    });
+    row.classList.add("hidden");
+    finish(ok, ok?null:"Green dashed squares were missing. Red outlined squares should be empty.");
+  });
+  row.appendChild(cnt); row.appendChild(clr); row.appendChild(chk);
+  $("qBody").appendChild(row);
+  $("qscroll").scrollTop=0;
+}
+
+/* build with toothpicks */
+function renderTP(q){
+  var s=64, pad=20, n=q.n, W=n*s+pad*2, H=s+pad*2, segs=tpSegs(n,s);
+  var h='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" id="tpsvg" role="group" aria-label="toothpick squares">';
+  segs.forEach(function(g,i){
+    var x1=g[0]+pad,y1=g[1]+pad,x2=g[2]+pad,y2=g[3]+pad, hx1=x1, hy1=y1, hx2=x2, hy2=y2;
+    if (y1===y2){ hx1+=12; hx2-=12; } else { hy1+=12; hy2-=12; }
+    h+='<g class="slot" data-k="'+i+'"><line class="ghost" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#c4b5fd" stroke-width="7" stroke-dasharray="3 9" stroke-linecap="round"/>'+
+       '<line class="stick" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#d97706" stroke-width="10" stroke-linecap="round"/>'+
+       '<line class="hit" x1="'+hx1+'" y1="'+hy1+'" x2="'+hx2+'" y2="'+hy2+'" stroke="transparent" stroke-width="34" stroke-linecap="butt"/></g>';
+  });
+  h+='</svg>';
+  var wrap=document.createElement("div"); wrap.className="tpwrap"; wrap.innerHTML=h; $("qBody").appendChild(wrap);
+  cur.tp={};
+  var cnt=document.createElement("span"); cnt.className="counter"; cnt.id="tpcount"; cnt.textContent="Toothpicks: 0";
+  Array.prototype.forEach.call(wrap.querySelectorAll(".slot"), function(g){
+    g.addEventListener("click", function(){
+      if (state.locked) return;
+      var k=g.getAttribute("data-k");
+      if (cur.tp[k]){ delete cur.tp[k]; g.classList.remove("on"); } else { cur.tp[k]=1; g.classList.add("on"); }
+      cnt.textContent="Toothpicks: "+Object.keys(cur.tp).length;
+    });
+  });
+  var row=document.createElement("div"); row.className="checkrow";
+  var clr=document.createElement("button"); clr.className="btn home"; clr.textContent="🧹 Clear"; clr.id="clearBtn";
+  clr.addEventListener("click", function(){ if (state.locked) return; cur.tp={}; Array.prototype.forEach.call(wrap.querySelectorAll(".slot"), function(x){ x.classList.remove("on"); }); cnt.textContent="Toothpicks: 0"; });
+  var chk=document.createElement("button"); chk.className="btn next"; chk.textContent="Check ✓"; chk.id="checkBtn";
+  chk.addEventListener("click", function(){
+    if (state.locked) return;
+    var ok=Object.keys(cur.tp).length===segs.length;
+    Array.prototype.forEach.call(wrap.querySelectorAll(".slot"), function(g){
+      var on=!!cur.tp[g.getAttribute("data-k")];
+      if (on) g.classList.add("right"); else g.classList.add("miss");
+    });
+    row.classList.add("hidden");
+    finish(ok, ok?null:"You used "+Object.keys(cur.tp).length+" toothpick"+(Object.keys(cur.tp).length===1?"":"s")+". Figure 4 needs "+segs.length+". Green lines show the missing ones.");
+  });
+  row.appendChild(cnt); row.appendChild(clr); row.appendChild(chk); $("qBody").appendChild(row);
+}
+
+/* ---------- grading ---------- */
+function finish(ok, ansText){
+  state.locked=true;
+  var q=cur.q;
+  state.answers.push({id:q.id, ok:ok});
+  if (ok){ state.correct++; addStar(); clearMissed(q.id); } else addMissed(q.id);
+  var fb=$("feedback");
+  fb.className="feedback "+(ok?"good":"oops");
+  $("fbTitle").innerHTML = ok ? ('<span class="star-pop">⭐</span> '+CHEERS[Math.floor(Math.random()*CHEERS.length)]) : OOPS[Math.floor(Math.random()*OOPS.length)];
+  var fa=$("fbAns");
+  if (ansText && (ok || q.type==="num" || q.type==="grid" || q.type==="tp")){ fa.textContent=(ok?"✅ ":"✏️ ")+ansText; fa.classList.remove("hidden"); } else fa.classList.add("hidden");
+  if (ok && q.type!=="num") fa.classList.add("hidden");
+  $("fbText").textContent=q.explain;
+  $("nextBtn").textContent = state.index+1>=state.queue.length ? "See my score 🏆" : "Next ➡";
+  fb.classList.remove("hidden");
+  setTimeout(function(){ try { fb.scrollIntoView({block:"nearest", behavior:"smooth"}); } catch(e){} }, 50);
+}
+function nextQ(){ if (state.index+1>=state.queue.length) endRound(); else { state.index++; renderQuestion(); } }
+
+function endRound(){
+  $("qBar").style.width="100%";
+  var total=state.queue.length, score=state.correct, pct=total?score/total:0;
+  if (state.kind==="full"){ var p=getProg(); if (score>p.bestFull){ p.bestFull=score; saveProg(p); } }
+  updatePills();
+  var title,msg;
+  if (pct===1){ title="PERFECT, Vera!! 🏆🌟"; msg="You are a patterns superstar! Every answer was right! 🦄"; }
+  else if (pct>=0.8){ title="Wow, amazing work! 🎉"; msg="You're so ready for your test! Just peek at any missed ones. 💖"; }
+  else if (pct>=0.6){ title="Great practice! 💪"; msg="Practise the ones you missed and you'll be unbeatable! 🌈"; }
+  else { title="Good try, Vera! 🌈"; msg="Patterns take practice. Let's try the tricky ones again. You've got this! 💖"; }
+  $("endTitle").textContent=title;
+  $("endScore").textContent=score+" / "+total;
+  $("endStars").textContent= score ? (score>12 ? ("⭐ × "+score) : new Array(score+1).join("⭐")) : "🌱";
+  $("endText").textContent=msg;
+  var missed=state.answers.filter(function(a){ return !a.ok; });
+  var ul=$("endMiss"); ul.innerHTML="";
+  if (missed.length){
+    var h=document.createElement("li"); h.style.background="transparent"; h.style.fontWeight="bold"; h.textContent="Let's look at these again:"; ul.appendChild(h);
+    missed.forEach(function(a){
+      var q=qById(a.id), li=document.createElement("li");
+      var d=document.createElement("div"); d.innerHTML=q.q;
+      li.textContent="🔹 "+topicById(q.topic).name+": "+d.textContent; ul.appendChild(li);
+    });
+  }
+  $("missBtn").classList.toggle("hidden", missed.length===0);
+  $("missBtn").onclick=function(){ startRound("missed"); };
+  $("againBtn").onclick=function(){ startRound(state.kind, state.topicId); };
+  showScreen("end");
+  if (pct>=0.8) confetti();
+}
+function confetti(){
+  var bits=["⭐","🎉","🌟","✨","🧩","🏆","💖","🦄"];
+  for (var i=0;i<22;i++){
+    var s=document.createElement("div"); s.className="confetti"; s.textContent=bits[i%bits.length];
+    s.style.left=(Math.random()*100)+"vw"; s.style.animationDelay=(Math.random()*0.6)+"s";
+    document.body.appendChild(s); (function(el){ setTimeout(function(){ el.remove(); }, 2600); })(s);
+  }
+}
+
+$("nextBtn").addEventListener("click", nextQ);
+$("homeBtn").addEventListener("click", function(){ showScreen("start"); updatePills(); });
+$("menuBtn").addEventListener("click", function(){ showScreen("start"); updatePills(); });
+$("mFull").addEventListener("click", function(){ startRound("full"); });
+$("mMiss").addEventListener("click", function(){ startRound("missed"); });
+window.addEventListener("resize", function(){
+  if (cur && cur.q && cur.q.type==="grid" && cur.gridEl) cur.gridEl.style.setProperty("--cs", cellSize(cur.q.rows,cur.q.cols)+"px");
+});
+
+/* test hooks */
+window.__pat = {
+  QUESTIONS:QUESTIONS, state:function(){ return state; }, cur:function(){ return cur; },
+  startQ:function(id){ state={mode:"play",queue:[qById(id)],index:0,correct:0,answers:[],kind:"topic",topicId:qById(id).topic,locked:false}; showScreen("play"); renderQuestion(); },
+  cellsFor:cellsFor, figCount:figCount, genSeq:genSeq, corePeriod:corePeriod, varyingAttrs:varyingAttrs
+};
+renderMenu(); updatePills();
+</script>
+</body>
+</html>
