@@ -2,6 +2,8 @@
 
 A small collection of kid-friendly, single-page learning games, hosted with GitHub Pages and designed to work well on iPad Safari.
 
+- **Word Search (Week 12)** – `word-search-week12/` (post- prefix, ph for the /f/ sound, and silent b in mb words)
+- **Spell It to Save It (Week 12)** – `spell-it-week12/` (Week 12 words: post- prefix, ph for the /f/ sound, and silent b in mb words; each word lists its own tricky letters)
 - **Patterns Review** – `patterns-review/` (interactive review for the Grade 4 patterns test, Ontario C1.1–C1.3: next number, pattern rules, repeating vs growing, tables that skip terms, build the next figure on a tap grid or with toothpicks, and spot the mistake; 51 questions with hints and explanations, on-screen number keypad, topic practice, a 20-question mixed test, and missed-question review saved on the device)
 - **Patterns Worksheet** – `patterns-review/printable.html` (letter-size printable practice sheet with pattern rules, make-your-own patterns, tables that skip terms, two line-graph questions on a grid, and an answer key on the last page; has a Print button)
 - **Word Search (Week 11)** – `word-search-week11/` (pre- prefix and three-letter / sh blends: spl, spr, str, shr)
