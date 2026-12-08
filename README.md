@@ -2,6 +2,7 @@
 
 A small collection of kid-friendly, single-page learning games, hosted with GitHub Pages and designed to work well on iPad Safari.
 
+- **Inequalities Review** – `inequalities-review/` (interactive review for the Grade 4 inequalities test, Ontario C2.3: read inequalities in words, does a number work, whole numbers between two limits, open vs closed circle, graph it on a tap-to-build number line, solve and graph with the balance model (add x to both sides first, rewrite 8 ≥ x as x ≤ 8), and money/time/length word problems; animated mini-lesson per topic, 54 questions with hints and explanations, on-screen number keypad, a 20-question mixed test, and missed-question review saved on the device)
 - **Word Search (Week 12)** – `word-search-week12/` (post- prefix, ph for the /f/ sound, and silent b in mb words)
 - **Spell It to Save It (Week 12)** – `spell-it-week12/` (Week 12 words: post- prefix, ph for the /f/ sound, and silent b in mb words; each word lists its own tricky letters)
 - **Variables & Equations** – `variables-equations/` (animated explainer for the Grade 4 variables, expressions, and equations test, Ontario C2.1–C2.2: what a variable is, expressions vs equations, perimeter equations, words to expressions, guess and check, reverse flow charts, the balance model, and word problems with bar models; short practice after each lesson, a 12-question mixed quiz, and missed-question review saved on the device; on-screen number keypad and tap tiles)

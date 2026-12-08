@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>Vera's Inequalities Review</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#c7f9e6 0%,#bde0fe 35%,#e0c3fc 70%,#ffd6e8 100%);background-attachment:fixed;color:#2b2250;touch-action:manipulation;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font-family:Arial,Helvetica,sans-serif;touch-action:manipulation;cursor:pointer;border:none;-webkit-appearance:none;appearance:none;font-weight:bold}
+button:active{transform:translateY(2px)}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;height:100vh;height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden}
+.screen.on{display:flex}
+h1{margin:0;font-size:clamp(26px,5.2vw,48px);color:#fff;text-shadow:0 3px 0 #0d9488,0 6px 14px rgba(0,0,0,.2);text-align:center;line-height:1.15}
+.sub{margin:4px 0 0;font-size:clamp(15px,2.4vw,20px);font-weight:bold;color:#4c1d95;text-align:center;line-height:1.3}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font-weight:bold;font-size:clamp(15px,2.1vw,18px);box-shadow:0 3px 8px rgba(0,0,0,.08);color:#4a2a8a;white-space:nowrap}
+.btn{min-height:54px;min-width:54px;border-radius:18px;padding:8px 16px;font-size:clamp(16px,2.3vw,20px);color:#fff;background:linear-gradient(135deg,#7873f5,#4f46e5);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.btn.home{background:linear-gradient(135deg,#fb923c,#f97316)}
+.btn.next{background:linear-gradient(135deg,#22c55e,#15803d);font-size:clamp(20px,3vw,26px);padding:10px 26px;min-height:62px}
+.btn.hint{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3a2200;min-height:44px;padding:4px 14px;font-size:clamp(15px,2.1vw,18px);box-shadow:0 4px 0 #b45309}
+.btn.ghost{background:linear-gradient(135deg,#e9d5ff,#c4b5fd);color:#4c1d95;box-shadow:0 4px 0 #a78bfa}
+.btn:disabled{opacity:.45;box-shadow:none}
+.hidden{display:none!important}
+
+/* start */
+#start{align-items:center}
+#start .head{flex:0 0 auto;text-align:center;width:100%}
+.emoji-row{font-size:clamp(22px,4vw,32px);letter-spacing:6px;margin:2px 0 4px;text-align:center}
+.menu{flex:1 1 auto;width:100%;max-width:1000px;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 8px}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.topic{min-height:clamp(76px,10.5vh,118px);border-radius:20px;padding:8px 10px;font-size:clamp(16px,2.4vw,20px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.18);line-height:1.2;text-align:center}
+.topic small{font-size:clamp(12px,1.8vw,14px);font-weight:normal;opacity:.95}
+.t-words{background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.t-works{background:linear-gradient(135deg,#34d399,#059669)}
+.t-between{background:linear-gradient(135deg,#f472b6,#db2777)}
+.t-dots{background:linear-gradient(135deg,#c084fc,#7c3aed)}
+.t-graph{background:linear-gradient(135deg,#fbbf24,#d97706);color:#3a2200}
+.t-solve{background:linear-gradient(135deg,#2dd4bf,#0f766e)}
+.t-story{background:linear-gradient(135deg,#fb7185,#e11d48)}
+.bigs{display:grid;grid-template-columns:1fr;gap:10px}
+.bigmode{min-height:clamp(76px,10vh,108px);border-radius:22px;padding:10px 14px;font-size:clamp(18px,2.8vw,24px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.bigmode small{font-size:clamp(13px,2vw,16px);font-weight:normal}
+#mFull{background:linear-gradient(135deg,#ff6ec4,#e8457a)}
+#mMiss{background:linear-gradient(135deg,#fb923c,#ea580c)}
+#mMiss:disabled{opacity:.45;box-shadow:none}
+.homelink{display:block;text-align:center;color:#4c1d95;font-weight:bold;font-size:clamp(15px,2.2vw,18px);text-decoration:none;padding:8px;flex:0 0 auto;min-height:40px}
+
+/* intro */
+#intro .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;margin-bottom:6px}
+#introTitle{flex:1;text-align:center;font-size:clamp(20px,3.6vw,32px);font-weight:bold;color:#4c1d95}
+.icard{flex:1 1 auto;min-height:0;overflow:auto;background:rgba(255,255,255,.95);border-radius:24px;padding:12px 14px;box-shadow:0 8px 24px rgba(80,40,120,.18);display:flex;flex-direction:column;align-items:center;gap:8px}
+#introStage{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+#introStage svg{width:100%;height:auto;max-height:44vh;max-width:820px}
+#introStage svg.nl{max-height:26vh}
+#introText{font-size:clamp(17px,2.6vw,24px);line-height:1.4;text-align:left;max-width:820px;background:#f5f3ff;border-radius:18px;padding:10px 14px;width:100%}
+.dotsrow{display:flex;gap:8px;justify-content:center}
+.dotsrow i{width:14px;height:14px;border-radius:50%;background:#d8b4fe;display:block}
+.dotsrow i.on{background:#7c3aed;transform:scale(1.25)}
+.inav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;flex:0 0 auto}
+
+/* play */
+#play .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;margin-bottom:6px}
+#play .top .mid{flex:1;min-width:0}
+#qNum{font-weight:bold;font-size:clamp(14px,2.2vw,18px);color:#4a2a8a;text-align:center}
+.progress{height:12px;background:rgba(255,255,255,.6);border-radius:999px;overflow:hidden;margin-top:4px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#43e97b,#38f9d7);transition:width .3s}
+.qscroll{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(255,255,255,.94);border-radius:24px;padding:12px 14px 14px;box-shadow:0 8px 24px rgba(80,40,120,.18);display:flex;flex-direction:column}
+.qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tag{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:4px 10px;font-size:clamp(12px,1.8vw,15px);font-weight:bold;margin-bottom:6px}
+.question{font-size:clamp(18px,3.1vw,28px);font-weight:bold;line-height:1.3;margin:0 0 8px;overflow-wrap:anywhere;text-align:center}
+.question .ineq,.big-ineq{display:inline-block;background:#ede9fe;border:3px solid #a78bfa;border-radius:14px;padding:2px 14px;margin:2px 4px;color:#4c1d95;font-size:1.15em;white-space:nowrap}
+.prompt{font-size:clamp(17px,2.7vw,24px);font-weight:bold;color:#0f766e;text-align:center;margin:4px 0 8px}
+.hintbox{background:#fffbeb;border:3px dashed #f59e0b;border-radius:16px;padding:8px 12px;margin:0 0 8px;font-size:clamp(15px,2.2vw,19px);line-height:1.5;text-align:left}
+.hintbox .st{display:block;margin:2px 0}
+#qVisual{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:6px}
+#qLog{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+#qLog div{background:#ecfdf5;border-radius:12px;padding:5px 10px;font-size:clamp(14px,2.1vw,18px);font-weight:bold;color:#14532d}
+#qLog div.no{background:#eff6ff;color:#1e3a8a}
+
+/* chips + fields */
+.seq{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.chip{min-width:72px;min-height:62px;padding:6px 14px;border-radius:16px;background:#ede9fe;border:4px solid #c4b5fd;font-size:clamp(24px,3.8vw,34px);font-weight:bold;color:#3b2a8a;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #a78bfa}
+.chip.sign{font-size:clamp(34px,5.5vw,50px);min-width:88px}
+.chip.sel{background:#fde68a;border-color:#f59e0b;box-shadow:0 4px 0 #b45309}
+.chip.right{background:#bbf7d0!important;border-color:#16a34a!important;box-shadow:0 4px 0 #16a34a!important;color:#14532d}
+.chip.wrong{background:#fecaca!important;border-color:#ef4444!important;box-shadow:0 4px 0 #ef4444!important}
+.chip.miss{outline:5px dashed #16a34a;outline-offset:2px}
+.chip:disabled{cursor:default}
+.checkrow{display:flex;justify-content:center;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.counter{font-weight:bold;font-size:clamp(16px,2.4vw,20px);color:#4a2a8a;background:#ede9fe;border-radius:999px;padding:6px 14px}
+.eqrow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:4px 0}
+.eqrow .lbl{font-size:clamp(28px,4.8vw,42px);font-weight:bold;color:#4c1d95}
+.signs{display:flex;gap:8px}
+.signs .chip{min-width:70px;min-height:62px;padding:2px 8px}
+.fld{min-width:92px;min-height:62px;border-radius:14px;background:#fff7d6;border:4px solid #f59e0b;color:#7c2d12;font-size:clamp(26px,4.2vw,36px);font-weight:bold;display:flex;align-items:center;justify-content:center;padding:4px 12px}
+.fld.act{background:#fff;border-color:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.2)}
+.fld.right{background:#bbf7d0;border-color:#16a34a;color:#14532d}
+.fld.wrong{background:#fee2e2;border-color:#ef4444;color:#166534}
+.fld .old{font-size:.55em;text-decoration:line-through;color:#b91c1c;margin-right:6px}
+.eqrow .txt{font-size:clamp(18px,2.8vw,26px);font-weight:bold;color:#4c1d95}
+.keypad{display:grid;grid-template-columns:repeat(6,minmax(0,74px));gap:8px;justify-content:center;margin:10px auto 4px}
+.key{min-height:58px;border-radius:16px;font-size:26px;color:#2b2250;background:linear-gradient(135deg,#fff,#f1ecff);border:4px solid #b9adff;box-shadow:0 4px 0 #b9adff}
+.key.go{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff;border-color:#15803d;box-shadow:0 4px 0 #15803d}
+.key.go:disabled{opacity:.4}
+.key.del{background:linear-gradient(135deg,#fecaca,#fca5a5);border-color:#f87171;box-shadow:0 4px 0 #f87171}
+
+/* choices */
+.choices{display:grid;grid-template-columns:1fr;gap:10px}
+.choice{min-height:60px;padding:10px 12px;border-radius:16px;font-size:clamp(17px,2.6vw,22px);font-weight:bold;color:#2b2250;background:linear-gradient(135deg,#fff,#f1ecff);border:4px solid #b9adff;box-shadow:0 4px 0 #b9adff;overflow-wrap:anywhere;line-height:1.25;text-align:left;display:flex;align-items:center;gap:10px}
+.choice.ctr{justify-content:center;text-align:center}
+.choice.right{background:linear-gradient(135deg,#b8ffcf,#6ee7a8);border-color:#16a34a;box-shadow:0 4px 0 #16a34a}
+.choice.wrong{background:#ffe1e1;border-color:#ef4444;box-shadow:0 4px 0 #ef4444;opacity:.9}
+.choice:disabled{cursor:default}
+.choice svg.nl{display:block;width:100%;height:auto;max-width:560px}
+.choices.gr .choice{padding:6px 8px;justify-content:center}
+.choice .ineq{font-size:1.1em}
+
+/* graph widget */
+.gwrap{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.gwrap svg.nl{width:100%;max-width:780px;height:auto}
+.gb svg,.choice svg:not(.nl){width:34px;height:34px;flex:0 0 34px}
+.gwrap .tap{cursor:pointer;fill:transparent}
+.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%;max-width:780px}
+.gb{min-height:58px;border-radius:16px;font-size:clamp(16px,2.4vw,20px);color:#2b2250;background:linear-gradient(135deg,#fff,#f1ecff);border:4px solid #b9adff;box-shadow:0 4px 0 #b9adff;padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.gb.sel{background:#fde68a;border-color:#f59e0b;box-shadow:0 4px 0 #b45309}
+.gb:disabled{cursor:default;opacity:.7}
+.gsay{font-size:clamp(15px,2.2vw,19px);font-weight:bold;color:#6b21a8;text-align:center;min-height:1.4em}
+
+/* feedback */
+.feedback{margin-top:10px;border-radius:18px;padding:12px 14px;text-align:center;flex:0 0 auto}
+.feedback.good{background:linear-gradient(135deg,#fff6b7,#ffd36e)}
+.feedback.oops{background:linear-gradient(135deg,#e0f2ff,#c9e6ff)}
+.fb-title{font-size:clamp(20px,3.6vw,30px);font-weight:bold;margin-bottom:4px}
+.fb-text{font-size:clamp(15px,2.4vw,20px);line-height:1.5;margin-bottom:8px;text-align:left}
+.fb-text .st{display:block;margin:2px 0;padding-left:4px}
+.fb-ans{font-weight:bold;color:#14532d;background:rgba(255,255,255,.7);border-radius:12px;padding:6px 10px;margin-bottom:8px;font-size:clamp(16px,2.4vw,21px)}
+.stepnext{display:flex;justify-content:center;margin-top:10px}
+
+/* end */
+#end{align-items:center;justify-content:center;text-align:center;gap:8px;overflow:hidden}
+#end h1{flex:0 0 auto;margin-top:4px}
+#end .card{background:rgba(255,255,255,.94);border-radius:26px;padding:16px 18px;max-width:640px;width:100%;box-shadow:0 10px 28px rgba(80,40,120,.2);overflow:auto;flex:0 1 auto;min-height:0;max-height:100%}
+.sum-score{font-size:clamp(40px,8vw,64px);font-weight:bold;color:#0d9488;margin:4px 0}
+.sum-stars{font-size:clamp(22px,4vw,34px);margin:4px 0;overflow-wrap:anywhere}
+.sum-text{font-size:clamp(16px,2.5vw,20px);line-height:1.35;margin:8px 0}
+.misslist{text-align:left;margin:8px 0 0;padding:0;list-style:none}
+.misslist li{background:#f0fdfa;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:clamp(14px,2vw,17px);line-height:1.3}
+.endbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:640px;flex:0 0 auto;padding-bottom:4px}
+.confetti{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall 1.6s linear forwards;z-index:50}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes pop{0%{transform:scale(0) rotate(-90deg)}60%{transform:scale(1.4) rotate(15deg)}100%{transform:scale(1) rotate(0)}}
+.star-pop{display:inline-block;animation:pop .7s ease}
+
+/* svg animations: the plain style is the FINISHED picture; animations only play the build-up */
+.pop,.fade,.draw,.vanish,.pulse{transform-box:fill-box;transform-origin:center}
+.pop{animation:popin .55s both;animation-delay:var(--d,0s)}
+.fade{animation:fadein .7s both;animation-delay:var(--d,0s)}
+.draw{animation:drawin .9s both;animation-delay:var(--d,0s)}
+.vanish{opacity:0;animation:vanishout 1.4s both;animation-delay:var(--d,0s)}
+.pulse{animation:pulsing 1.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes popin{from{opacity:0;transform:scale(.2)}60%{transform:scale(1.2)}}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+@keyframes drawin{from{stroke-dashoffset:1}}
+@keyframes vanishout{0%,45%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes pulsing{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){
+  .pop,.fade,.draw,.vanish,.pulse,.star-pop,.confetti,.bar{animation:none!important;transition:none!important}
+}
+
+@media (orientation:landscape){
+  .topics{grid-template-columns:repeat(4,1fr)}
+  .bigs{grid-template-columns:1fr 1fr}
+  .choices.two{grid-template-columns:1fr 1fr}
+  .choices.gr{grid-template-columns:1fr 1fr}
+}
+@media (orientation:portrait){
+  .topics{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-height:700px){
+  h1{font-size:clamp(22px,4vw,34px)}
+  .key{min-height:50px}
+  .chip,.fld{min-height:52px}
+}
+</style>
+</head>
+<body>
+<section id="start" class="screen on">
+  <div class="head">
+    <div class="emoji-row">⚖️ 📏 ⚪ ⚫ 🛍️</div>
+    <h1>Vera's Inequalities Review</h1>
+    <p class="sub">Practise for your inequalities test! 🌟</p>
+    <div class="pills">
+      <div class="pill">⭐ Stars: <span id="starCount">0</span></div>
+      <div class="pill">🏆 Best test: <span id="bestScore">—</span></div>
+    </div>
+  </div>
+  <div class="menu">
+    <div class="topics" id="topics"></div>
+    <div class="bigs">
+      <button class="bigmode" id="mFull">📝 Full Test Practice<small>20 mixed questions, like a practice test</small></button>
+      <button class="bigmode" id="mMiss">🔁 Practise my missed questions<small id="missHint">Questions you missed will show up here</small></button>
+    </div>
+    <a class="homelink" href="../">🏠 All games</a>
+  </div>
+</section>
+
+<section id="intro" class="screen">
+  <div class="top">
+    <button class="btn home" id="introHome" aria-label="Back to menu">🏠</button>
+    <div id="introTitle">Lesson</div>
+    <button class="btn ghost" id="introReplay" aria-label="Replay animation">🔄</button>
+  </div>
+  <div class="icard">
+    <div id="introStage"></div>
+    <div id="introText"></div>
+    <div class="dotsrow" id="introDots"></div>
+  </div>
+  <div class="inav">
+    <button class="btn ghost" id="introBack">⬅ Back</button>
+    <button class="btn" id="introNext">Next ➡</button>
+    <button class="btn next" id="introGo">Let's practise! ✏️</button>
+  </div>
+</section>
+
+<section id="play" class="screen">
+  <div class="top">
+    <button class="btn home" id="homeBtn" aria-label="Back to menu">🏠</button>
+    <div class="mid">
+      <div id="qNum">Question 1 of 8</div>
+      <div class="progress"><div class="bar" id="qBar"></div></div>
+    </div>
+    <span class="pill">⭐ <span id="playStars">0</span></span>
+  </div>
+  <div class="qscroll" id="qscroll">
+    <div class="qhead">
+      <span class="tag" id="topicTag">Inequalities</span>
+      <button class="btn hint hidden" id="hintBtn">💡 Hint</button>
+    </div>
+    <div class="question" id="qText"></div>
+    <div class="hintbox hidden" id="hintBox"></div>
+    <div id="qVisual"></div>
+    <div id="qLog"></div>
+    <div id="qBody"></div>
+    <div class="feedback hidden" id="feedback">
+      <div class="fb-title" id="fbTitle"></div>
+      <div class="fb-ans hidden" id="fbAns"></div>
+      <div class="fb-text" id="fbText"></div>
+      <button class="btn next" id="nextBtn">Next ➡</button>
+    </div>
+  </div>
+</section>
+
+<section id="end" class="screen">
+  <h1 id="endTitle">Great job, Vera! 🎉</h1>
+  <div class="card">
+    <div class="sum-score" id="endScore">0/20</div>
+    <div class="sum-stars" id="endStars"></div>
+    <div class="sum-text" id="endText"></div>
+    <ul class="misslist" id="endMiss"></ul>
+  </div>
+  <div class="endbtns">
+    <button class="btn next" id="againBtn">🔁 Play again</button>
+    <button class="btn" id="missBtn" style="background:linear-gradient(135deg,#fb923c,#ea580c)">🔁 Practise missed</button>
+    <button class="btn home" id="menuBtn">🏠 Menu</button>
+  </div>
+</section>
+
+<script>
+"use strict";
+var KEY = "inequalities-review";
+var CHEERS = ["Amazing, Vera!! 🎉","You got it!! 🌟","Super star! 💖","Brilliant! 🏆","Yay, so smart! 🦄","Wow, nice work! 🎈","Fantastic! 🌈","You're on fire! 🔥","Inequality champion! 🥇"];
+var OOPS = ["Almost! Let's look together 💛","Good try! Here's how it works 🌈","Oops, that's a tricky one! 💪","Nice try, Vera! Let's learn it 🧠"];
+var TOPICS = [
+  {id:"words", name:"Read It in Words", emoji:"🗣️", cls:"t-words"},
+  {id:"works", name:"Does It Work?", emoji:"✅", cls:"t-works"},
+  {id:"between", name:"Between Numbers", emoji:"🎀", cls:"t-between"},
+  {id:"dots", name:"Open or Closed Circle", emoji:"⚪", cls:"t-dots"},
+  {id:"graph", name:"Graph It", emoji:"📈", cls:"t-graph"},
+  {id:"solve", name:"Solve & Graph", emoji:"⚖️", cls:"t-solve"},
+  {id:"story", name:"Word Problems", emoji:"🛍️", cls:"t-story"}
+];
+var FULL_MIX = {words:2, works:3, between:2, dots:3, graph:3, solve:4, story:3};
+var PINK = "#db2777", AXIS = "#4a2a8a";
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+function shuffle(arr){ arr = arr.slice(); for (var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+function topicById(id){ for (var i=0;i<TOPICS.length;i++) if (TOPICS[i].id===id) return TOPICS[i]; return TOPICS[0]; }
+function qById(id){ for (var i=0;i<QUESTIONS.length;i++) if (QUESTIONS[i].id===id) return QUESTIONS[i]; return null; }
+function range(a,b){ var o=[]; for (var i=a;i<=b;i++) o.push(i); return o; }
+
+/* ---------- inequality maths (every answer key is computed from these) ---------- */
+var QUESTIONS = [], ERRS = [];
+function assert(c, m){ if (!c) ERRS.push(m); }
+var OPF = {"<":function(a,b){return a<b;}, ">":function(a,b){return a>b;}, "≤":function(a,b){return a<=b;}, "≥":function(a,b){return a>=b;}};
+var WORDS = {"<":"is less than", ">":"is greater than", "≤":"is less than or equal to", "≥":"is greater than or equal to"};
+var FLIP = {"<":">", ">":"<", "≤":"≥", "≥":"≤"};
+function isNum(s){ return /^\d+$/.test(String(s)); }
+/* simple inequality like "x ≤ 14" or "8 ≥ x" */
+function P(s){
+  var m = /^([a-z]|\d+) ([<>≤≥]) ([a-z]|\d+)$/.exec(s);
+  assert(!!m, "bad inequality: "+s);
+  return {l:m[1], op:m[2], r:m[3], s:s};
+}
+function str(i){ return i.l+" "+i.op+" "+i.r; }
+function holds(i, v){ var a = isNum(i.l) ? +i.l : v, b = isNum(i.r) ? +i.r : v; return OPF[i.op](a, b); }
+function phrase(i){ return i.l+" "+WORDS[i.op]+" "+i.r; }
+function flipI(i){ return {l:i.r, op:FLIP[i.op], r:i.l}; }
+var GRID = []; for (var gi=0; gi<=240; gi++) GRID.push(gi/4);
+function sameSet(f, g){ for (var k=0;k<GRID.length;k++) if (!!f(GRID[k])!==!!g(GRID[k])) return false; return true; }
+function ineqFn(i){ return function(v){ return holds(i, v); }; }
+function ineqHTML(s){ return '<span class="ineq">'+esc(s)+'</span>'; }
+/* expression inequality like "14 <= 22 - x" (variable letter v) */
+function mkFn(src, v){
+  var m = /^(.+?) (<=|>=|<|>) (.+)$/.exec(src); assert(!!m, "bad src "+src);
+  function side(t){ return new Function(v, "return "+t.replace(/(\d)([a-z])/g,"$1*$2")+";"); }
+  var L = side(m[1]), R = side(m[3]);
+  var cmp = {"<":OPF["<"], ">":OPF[">"], "<=":OPF["≤"], ">=":OPF["≥"]}[m[2]];
+  return function(x){ return cmp(L(x), R(x)); };
+}
+function disp(src){ return src.replace("<=","≤").replace(">=","≥").replace(/ - /g," − "); }
+function intSol(f){ var o=[]; for (var n=0;n<=300;n++) if (f(n)) o.push(n); return o; }
+function ansFn(a){ return function(v){ return OPF[a.sign](v, a.n); }; }
+function graphOf(sign, n){ return {b:n, closed:(sign==="≤"||sign==="≥"), dir:(sign==="<"||sign==="≤")?"L":"R"}; }
+function inGraph(g, v){ return g.dir==="L" ? (g.closed ? v<=g.b : v<g.b) : (g.closed ? v>=g.b : v>g.b); }
+function sameGraph(a,b){ return a.b===b.b && a.closed===b.closed && a.dir===b.dir; }
+function graphLab(g){ return (g.closed?"closed":"open")+" circle at "+g.b+", arrow "+(g.dir==="L"?"left":"right"); }
+
+/* ---------- number line (SVG) ---------- */
+function nl(o){
+  var W=720, H=o.h||130, L=44, R=W-44, y=o.y||66, min=o.min, max=o.max, step=(R-L)/(max-min);
+  function X(n){ return L+(n-min)*step; }
+  var fs = o.fs || ((max-min)>14 ? 17 : 20);
+  var s='<svg class="nl" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.label||"number line")+'" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:'+(o.maxw||780)+'px;height:auto">';
+  s+='<line x1="30" x2="690" y1="'+y+'" y2="'+y+'" stroke="'+AXIS+'" stroke-width="4"/>';
+  s+='<polygon points="10,'+y+' 32,'+(y-9)+' 32,'+(y+9)+'" fill="'+AXIS+'"/><polygon points="710,'+y+' 688,'+(y-9)+' 688,'+(y+9)+'" fill="'+AXIS+'"/>';
+  var n;
+  for (n=min;n<=max;n++){
+    s+='<line x1="'+X(n)+'" x2="'+X(n)+'" y1="'+(y-11)+'" y2="'+(y+11)+'" stroke="'+AXIS+'" stroke-width="3"/>';
+    s+='<text x="'+X(n)+'" y="'+(y+(o.ly||36))+'" text-anchor="middle" font-size="'+fs+'" font-weight="bold" font-family="Arial,Helvetica,sans-serif" fill="'+(o.sel===n?PINK:"#2b2250")+'">'+n+'</text>';
+  }
+  var an=!!o.anim, d=o.d||0.6;
+  (o.segs||[]).forEach(function(g){
+    s+='<path class="'+(an?"draw":"")+'" pathLength="1" stroke-dasharray="1" d="M'+X(g.a)+' '+y+' L'+X(g.b)+' '+y+'" stroke="'+PINK+'" stroke-width="11" fill="none" style="--d:'+d+'s"/>';
+  });
+  (o.rays||[]).forEach(function(r){
+    var x0=X(r.n), x1=r.dir==="L"?34:686, tip=r.dir==="L"?12:708;
+    s+='<path class="'+(an?"draw":"")+'" pathLength="1" stroke-dasharray="1" d="M'+x0+' '+y+' L'+x1+' '+y+'" stroke="'+PINK+'" stroke-width="11" fill="none" style="--d:'+d+'s"/>';
+    s+='<polygon class="'+(an?"fade":"")+'" points="'+tip+','+y+' '+x1+','+(y-17)+' '+x1+','+(y+17)+'" fill="'+PINK+'" style="--d:'+(d+0.8)+'s"/>';
+  });
+  (o.hl||[]).forEach(function(h,i){
+    s+='<circle class="'+(an?"pop":"")+'" cx="'+X(h)+'" cy="'+y+'" r="8" fill="#f59e0b" stroke="#fff" stroke-width="2" style="--d:'+((o.hd||1.2)+i*0.18)+'s"/>';
+  });
+  (o.circles||[]).forEach(function(c){
+    if (c.closed===null || c.closed===undefined)
+      s+='<circle cx="'+X(c.n)+'" cy="'+y+'" r="14" fill="#fff" fill-opacity=".6" stroke="#7c3aed" stroke-width="4" stroke-dasharray="6 5"/>';
+    else
+      s+='<circle class="'+(an?"pop":"")+'" cx="'+X(c.n)+'" cy="'+y+'" r="14" fill="'+(c.closed?PINK:"#fff")+'" stroke="'+PINK+'" stroke-width="6" style="--d:'+(o.cd||0.3)+'s"/>';
+  });
+  if (o.tap){ for (n=min;n<=max;n++) s+='<rect class="tap" data-n="'+n+'" x="'+(X(n)-step/2)+'" y="4" width="'+step+'" height="'+(H-8)+'"/>'; }
+  return s+'</svg>';
+}
+function nlGraph(g, min, max, extra){
+  var o={min:min,max:max,rays:[{n:g.b,dir:g.dir}],circles:[{n:g.b,closed:g.closed}],label:graphLab(g)};
+  for (var k in (extra||{})) o[k]=extra[k];
+  return nl(o);
+}
+var MINI_OPEN='<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="#fff" stroke="'+PINK+'" stroke-width="5"/></svg>';
+var MINI_CLOSED='<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="'+PINK+'" stroke="'+PINK+'" stroke-width="5"/></svg>';
+
+/* ---------- question builders ---------- */
+var CUR_TOPIC = "";
+function add(q){ q.topic = q.topic || CUR_TOPIC; QUESTIONS.push(q); return q; }
+function MC(choices, fixed, cls){ return {t:"mc", choices:choices, fixed:!!fixed, cls:cls||""}; }
+function ch(t, ok, lab){ return {t:t, ok:!!ok, lab:lab||t}; }
+function checkOneOk(q){ q.stages.forEach(function(s){ if (s.t==="mc") assert(s.choices.filter(function(c){return c.ok;}).length===1, q.id+": need exactly one right choice"); }); }
+
+/* TOPIC 1: read it in words */
+CUR_TOPIC = "words";
+function mkWordsToWords(id, s, inTest, expect){
+  var i = P(s), right = phrase(i);
+  if (expect) assert(right===expect, id+": phrase mismatch "+right);
+  var ops = ["<",">","≤","≥"], ch2=[];
+  ops.forEach(function(op){ var j={l:i.l,op:op,r:i.r}; ch2.push(ch(phrase(j), op===i.op)); });
+  var alt = flipI(i);
+  add({id:id, inTest:inTest, q:"How do we say "+ineqHTML(s)+" in words?",
+    hint:"Read it left to right. The sign opens toward the BIGGER number. A line under the sign means “or equal to”.",
+    stages:[MC(ch2)],
+    explain:esc(s)+" is read “"+esc(right)+"”. It also means "+esc(phrase(alt))+": swap the sides and the sign flips. "+(i.op==="≤"||i.op==="≥"?"The little line under the sign means “or equal to”.":"There is no line, so “equal to” is NOT included.")});
+}
+function mkWordsToSym(id, s, wrongs, inTest){
+  var i = P(s), q = phrase(i), f = ineqFn(i);
+  var cs=[ch(s,true)];
+  wrongs.forEach(function(w){ var j=P(w); assert(!sameSet(f, ineqFn(j)), id+": distractor equals answer "+w); assert(phrase(j)!==q, id+": distractor same words"); cs.push(ch(w,false)); });
+  add({id:id, inTest:inTest, q:"Which inequality says “"+esc(q)+"”?", hint:"Say each choice in words and match it. Remember: a line under the sign means “or equal to”.",
+    stages:[MC(cs, false, "two")], explain:"“"+esc(q)+"” is written "+esc(s)+"."+(i.op==="≤"||i.op==="≥"?" The line under the sign shows “or equal to”.":"")});
+}
+function mkSameMeaning(id, s, wrongs){
+  var i=P(s), a=flipI(i), as=str(a), f=ineqFn(i);
+  assert(sameSet(f, ineqFn(P(as))), id+": flip not equivalent");
+  var cs=[ch(as,true)];
+  wrongs.forEach(function(w){ assert(!sameSet(f, ineqFn(P(w))), id+": wrong choice equivalent "+w); cs.push(ch(w,false)); });
+  add({id:id, q:"Which one means the SAME as "+ineqHTML(s)+"?", hint:"Swap the two sides. The sign must flip so it still opens toward the bigger number.",
+    stages:[MC(cs,false,"two")], explain:esc(s)+" says “"+esc(phrase(i))+"”. Swapping the sides gives "+esc(as)+", “"+esc(phrase(a))+"”. Same meaning, because the sign flips when the sides swap."});
+}
+mkWordsToWords("w1","p ≥ 7",true,"p is greater than or equal to 7");
+mkWordsToWords("w2","4 < n",true,"4 is less than n");
+mkWordsToWords("w3","12 ≤ x",true,"12 is less than or equal to x");
+mkWordsToWords("w4","w < 9",true,"w is less than 9");
+mkWordsToSym("w5","x > 5",["x < 5","x ≥ 5","5 > x"]);
+mkWordsToSym("w6","8 ≥ x",["x ≥ 8","8 ≤ x","8 > x"]);
+mkSameMeaning("w7","4 < n",["n < 4","n ≥ 4","n ≤ 4"]);
+
+/* TOPIC 2: does it work */
+CUR_TOPIC = "works";
+function subst(i, n){ return (isNum(i.l)?i.l:n)+" "+i.op+" "+(isNum(i.r)?i.r:n); }
+function mkWorks(id, s, items, inTest, expect){
+  var i=P(s), f=ineqFn(i), ok=items.filter(f);
+  assert(ok.length>=1 && ok.length<items.length, id+": bad pick set");
+  if (expect) assert(JSON.stringify(ok.slice().sort(function(a,b){return a-b;}))===JSON.stringify(expect.slice().sort(function(a,b){return a-b;})), id+": expected set mismatch");
+  var lines = items.map(function(n){ return '<span class="st">'+(f(n)?"✅ ":"❌ ")+esc(subst(i,n))+(f(n)?" is TRUE":" is FALSE")+"</span>"; }).join("");
+  var tip = (i.op==="≤"||i.op==="≥") ? "The “or equal to” line means the boundary number DOES work." : "There is no “or equal” line, so the boundary number does NOT work.";
+  var rev = isNum(i.l) ? " Tip: "+esc(s)+" means "+esc(str(flipI(i)))+"." : "";
+  add({id:id, inTest:inTest, q:"Tap EVERY number that makes "+ineqHTML(s)+" true.", hint:"Put each number in place of the letter and ask: is it TRUE? Be careful with the number in the inequality itself!",
+    stages:[{t:"pick", items:items, ok:ok, kind:"num"}], explain:lines+tip+rev});
+}
+mkWorks("k1","x ≤ 14",[11,16,14,6],true,[11,14,6]);
+mkWorks("k2","8 ≥ x",[0,8,13,17],true,[0,8]);
+mkWorks("k3","x < 18",[18,5,15,22],true,[5,15]);
+mkWorks("k4","x > 9",[9,10,4,12],false,[10,12]);
+mkWorks("k5","15 ≥ x",[15,20,3,16],false,[15,3]);
+mkWorks("k6","10 < x",[10,11,9,25],false,[11,25]);
+(function(){
+  var i=P("x ≥ 20"), f=ineqFn(i); assert(f(20)===true,"k7");
+  add({id:"k7", q:"Does 20 work for "+ineqHTML("x ≥ 20")+"?", hint:"Put 20 in for x. Is 20 ≥ 20 true? Look for the “or equal to” line.",
+    stages:[MC([ch("Yes, 20 works ✅",true),ch("No, 20 does not work ❌",false)],true,"two")],
+    explain:"20 ≥ 20 is TRUE because ≥ means “greater than OR EQUAL to”. The boundary number works, so we use a closed circle."});
+  var j=P("x ≥ 6"), g=ineqFn(j), opts=[6,7,5,30], bad=opts.filter(function(n){return !g(n);});
+  assert(bad.length===1 && bad[0]===5, "k8");
+  add({id:"k8", q:"Which number does NOT work for "+ineqHTML("x ≥ 6")+"?", hint:"Test each number: is it ≥ 6?",
+    stages:[MC(opts.map(function(n){ return ch(String(n), n===5); }),false,"two")],
+    explain:opts.map(function(n){ return '<span class="st">'+(g(n)?"✅ ":"❌ ")+esc(subst(j,n))+"</span>"; }).join("")+"Only 5 is too small."});
+})();
+
+/* TOPIC 3: between numbers */
+CUR_TOPIC = "between";
+function between(lo, hi, loInc, hiInc){ return function(n){ return (loInc?n>=lo:n>lo) && (hiInc?n<=hi:n<hi); }; }
+(function(){
+  var f=between(15,24,false,false), items=range(14,25), ok=items.filter(f);
+  assert(ok.join()==="16,17,18,19,20,21,22,23","b1");
+  add({id:"b1", inTest:true, q:"🎀 A ribbon is <b>shorter than 24 cm</b> but <b>longer than 15 cm</b>. Tap every whole-number length it could be.",
+    hint:"Write it as 15 < L < 24. Both ends have open circles, so 15 and 24 are NOT allowed.",
+    stages:[{t:"pick", items:items, ok:ok, kind:"num"}],
+    explain:"15 < L < 24 means L is more than 15 and less than 24. The whole numbers are 16, 17, 18, 19, 20, 21, 22, 23. Not 15 and not 24, because both ends are open circles."});
+  assert(ok.length===8,"b2");
+  add({id:"b2", q:"🎀 How many whole-number lengths could the ribbon be? <span class=\"ineq\">15 &lt; L &lt; 24</span>",
+    hint:"List them: 16, 17, ... 23. Then count!",
+    stages:[{t:"num", ans:ok.length, pre:"", post:"lengths"}],
+    explain:"The lengths are 16 to 23. Count them: 23 − 16 + 1 = 8. We add 1 because we count both the first and the last number."});
+  var f3=between(6,10,false,false), it3=range(5,11), ok3=it3.filter(f3);
+  assert(ok3.join()==="7,8,9","b3");
+  add({id:"b3", q:"⚖️ A bag weighs <b>more than 6 kg</b> and <b>less than 10 kg</b>. Tap every whole-number weight it could be.",
+    hint:"6 < w < 10. Neither 6 nor 10 is allowed.",
+    stages:[{t:"pick", items:it3, ok:ok3, kind:"num"}], explain:"6 < w < 10 means w is more than 6 and less than 10, so w can be 7, 8 or 9. The ends 6 and 10 are not included."});
+  var f4=between(20,26,true,true), it4=range(19,27), ok4=it4.filter(f4);
+  assert(ok4.join()==="20,21,22,23,24,25,26","b4");
+  add({id:"b4", q:"Tap every whole number that works for "+ineqHTML("20 ≤ n ≤ 26")+".",
+    hint:"The line under each sign means “or equal to”, so 20 and 26 ARE included this time!",
+    stages:[{t:"pick", items:it4, ok:ok4, kind:"num"}], explain:"20 ≤ n ≤ 26 uses “or equal to” on both ends, so 20 and 26 count too: 20, 21, 22, 23, 24, 25, 26."});
+  var f5=between(8,14,false,false), s5=intSol(f5);
+  assert(Math.min.apply(null,s5)===9 && Math.max.apply(null,s5)===13,"b5");
+  add({id:"b5", q:"Whole numbers n with "+ineqHTML("8 < n < 14")+".",
+    hint:"8 is not allowed (open end). The next whole number is…? 14 is not allowed either.",
+    stages:[{t:"num", ans:9, pre:"Smallest n =", post:""},{t:"num", ans:13, pre:"Largest n =", post:""}],
+    explain:"n is more than 8, so the smallest whole number is 9. n is less than 14, so the largest whole number is 13."});
+  var cs=[ch("10 < L < 18",true),ch("10 ≤ L ≤ 18",false),ch("10 > L > 18",false),ch("L < 10",false)];
+  add({id:"b6", q:"🖍️ A pencil is <b>longer than 10 cm</b> and <b>shorter than 18 cm</b>. Which inequality shows its length L?",
+    hint:"“Longer than 10” means L is bigger than 10. “Shorter than 18” means L is smaller than 18.",
+    stages:[MC(cs,false,"two")], explain:"Longer than 10 → 10 < L. Shorter than 18 → L < 18. Put together: 10 < L < 18. We use < (no line) because “than” does not include the number itself."});
+})();
+
+/* TOPIC 4: open or closed circle */
+CUR_TOPIC = "dots";
+function mkDot(id, s, inTest){
+  var i=P(s), closed=(i.op==="≤"||i.op==="≥");
+  add({id:id, inTest:inTest, q:"Which circle goes on the number line for "+ineqHTML(s)+"?", hint:"Does the sign have a line under it (“or equal to”)? If yes, the number is included.",
+    stages:[MC([{t:MINI_OPEN+" Open circle (not shaded)",ok:!closed,lab:"open circle"},{t:MINI_CLOSED+" Closed circle (shaded)",ok:closed,lab:"closed circle"}],true,"two")],
+    explain:esc(s)+" uses “"+esc(i.op)+"”. "+(closed?"The line means “or equal to”, so the boundary number IS included → closed (shaded) circle.":"There is no line, so the boundary number is NOT included → open circle.")});
+}
+mkDot("d1","x < 18",true);
+mkDot("d2","x ≥ 7");
+mkDot("d3","15 ≥ x");
+mkDot("d4","4 < n",true);
+add({id:"d5", inTest:true, q:"Tap every sign that gets a <b>CLOSED (shaded) circle</b>.", hint:"Closed = the number is included = “or equal to”.",
+  stages:[{t:"pick", items:["<",">","≤","≥"], ok:["≤","≥"], kind:"sign"}],
+  explain:"≤ and ≥ get a closed (shaded) circle, because the number IS included. < and > get an open circle, because the number is NOT included."});
+add({id:"d6", q:"Why does "+ineqHTML("x ≤ 8")+" get a closed circle at 8?", hint:"Does 8 itself work? Is 8 ≤ 8 true?",
+  stages:[MC([ch("Because 8 itself works (8 ≤ 8 is true)",true),ch("Because 8 does not work",false),ch("Because the arrow points left",false),ch("Because 8 is a big number",false)])],
+  explain:"8 ≤ 8 is TRUE, so 8 is part of the answer. We show “included” with a closed (shaded) circle. An open circle would mean 8 is left out."});
+
+/* TOPIC 5: graph it */
+CUR_TOPIC = "graph";
+function norm(i){ return isNum(i.l) ? {sign:FLIP[i.op], n:+i.l, rev:true} : {sign:i.op, n:+i.r, rev:false}; }
+function graphExplain(s, i, g){
+  var n=norm(i), t="";
+  if (n.rev) t+='<span class="st">1️⃣ Rewrite with the letter on the LEFT: '+esc(s)+" becomes <b>x "+n.sign+" "+n.n+"</b> (swap the sides and flip the sign).</span>";
+  t+='<span class="st">'+(n.rev?"2️⃣":"1️⃣")+" Boundary number: <b>"+g.b+"</b>.</span>";
+  t+='<span class="st">'+(n.rev?"3️⃣":"2️⃣")+" "+(g.closed?"The sign has a line (or equal to), so a <b>closed</b> circle.":"No line under the sign, so an <b>open</b> circle.")+"</span>";
+  t+='<span class="st">'+(n.rev?"4️⃣":"3️⃣")+" With x on the left, the sign "+n.sign+" points "+(g.dir==="L"?"<b>left</b>":"<b>right</b>")+", so the arrow goes "+(g.dir==="L"?"left":"right")+".</span>";
+  return t;
+}
+function mkGraph(id, s, min, max, inTest){
+  var i=P(s), n=norm(i), g=graphOf(n.sign, n.n), f=ineqFn(i);
+  for (var k=0;k<GRID.length;k++) if (GRID[k]>=min && GRID[k]<=max) assert(!!f(GRID[k])===inGraph(g,GRID[k]), id+": graph mismatch at "+GRID[k]);
+  add({id:id, inTest:inTest, q:"Graph "+ineqHTML(s)+" on the number line.", hint:(n.rev?"The letter is on the right, so first rewrite with x on the left. ":"")+"Tap the number, pick open or closed, then pick the arrow. With x on the left, the sign points the same way as the arrow.",
+    stages:[{t:"graph", ineq:s, min:min, max:max, ans:g}], explain:graphExplain(s,i,g)});
+}
+function mkGraphMC(id, s, min, max, wrongs){
+  var i=P(s), n=norm(i), g=graphOf(n.sign,n.n), f=ineqFn(i);
+  for (var k=0;k<GRID.length;k++) if (GRID[k]>=min && GRID[k]<=max) assert(!!f(GRID[k])===inGraph(g,GRID[k]), id+": graph mismatch");
+  var cs=[{t:nlGraph(g,min,max,{h:100,y:48,ly:34,fs:21}),ok:true,lab:graphLab(g)}];
+  wrongs.forEach(function(w){ assert(!sameGraph(w,g), id+": dup graph"); var ok=true; for (var k=0;k<GRID.length;k++) if (GRID[k]>=min && GRID[k]<=max && !!f(GRID[k])!==inGraph(w,GRID[k])) ok=false; assert(!ok, id+": distractor graph is actually right"); cs.push({t:nlGraph(w,min,max,{h:100,y:48,ly:34,fs:21}),ok:false,lab:graphLab(w)}); });
+  add({id:id, q:"Which graph matches "+ineqHTML(s)+"?", hint:(n.rev?"Rewrite with x on the left first. ":"")+"Check the circle (open or closed) AND the arrow direction.",
+    stages:[MC(cs,false,"gr")], explain:graphExplain(s,i,g)});
+}
+function mkIneqFromGraph(id, g, min, max, right, wrongs){
+  var f=ineqFn(P(right));
+  for (var k=0;k<GRID.length;k++) if (GRID[k]>=min && GRID[k]<=max) assert(!!f(GRID[k])===inGraph(g,GRID[k]), id+": graph/ineq mismatch");
+  var cs=[ch(right,true)];
+  wrongs.forEach(function(w){ var h=ineqFn(P(w)), same=true; for (var k=0;k<GRID.length;k++) if (GRID[k]>=min && GRID[k]<=max && !!h(GRID[k])!==inGraph(g,GRID[k])) same=false; assert(!same, id+": wrong choice matches graph "+w); cs.push(ch(w,false)); });
+  add({id:id, q:"Which inequality matches this graph?", visual:nlGraph(g,min,max), hint:"Is the circle open or closed? Which way does the arrow point? Closed means the sign has a line.",
+    stages:[MC(cs,false,"two")], explain:"The circle at "+g.b+" is "+(g.closed?"closed, so the sign has a line (or equal to).":"open, so the sign has no line.")+" The arrow points "+(g.dir==="L"?"left, so the sign points left (<).":"right, so the sign points right (>).")+" That is <b>"+esc(right)+"</b>."});
+}
+mkGraph("g1","x > 4",0,10);
+mkGraph("g2","x ≤ 8",0,12);
+mkGraph("g3","x ≥ 12",6,18);
+mkGraph("g4","6 < x",0,12);
+mkGraph("g5","8 ≥ x",0,12,true);
+mkGraphMC("g6","x < 5",0,10,[{b:5,closed:true,dir:"L"},{b:5,closed:false,dir:"R"},{b:5,closed:true,dir:"R"}]);
+mkGraphMC("g7","9 ≥ x",3,13,[{b:9,closed:true,dir:"R"},{b:9,closed:false,dir:"L"},{b:9,closed:false,dir:"R"}]);
+mkIneqFromGraph("g8",{b:7,closed:false,dir:"R"},0,12,"x > 7",["x < 7","x ≥ 7","7 > x"]);
+mkGraph("g9","x ≤ 14",9,16);
+
+/* TOPIC 6: solve and graph */
+CUR_TOPIC = "solve";
+function mkSolve(id, src, v, ans, steps, o){
+  o=o||{};
+  var f=mkFn(src, v);
+  assert(sameSet(f, ansFn(ans)), id+": answer key does not match brute force for "+src);
+  assert(Number.isInteger(ans.n) && ans.n>=0, id+": answer must be whole and not negative");
+  var stages=[{t:"solve", v:v, ans:ans}];
+  if (o.graph) stages.push({t:"graph", ineq:v+" "+ans.sign+" "+ans.n, min:o.graph[0], max:o.graph[1], ans:graphOf(ans.sign, ans.n), prompt:"Now graph your answer "+v+" "+ans.sign+" "+ans.n+" on the number line."});
+  var lines=steps.map(function(t,k){ return '<span class="st">'+(k===0?"":"⚖️ ")+t+"</span>"; }).join("");
+  var hintLines=steps.slice(0,-1).map(function(t){ return '<span class="st">'+t+"</span>"; }).join("");
+  add({id:id, inTest:o.inTest, q:"Solve "+ineqHTML(disp(src))+(o.graph?" and graph it.":"."),
+    hint:hintLines+'<span class="st">Now finish it! What is left on the right side?</span>', balHint:true,
+    src:src, v:v, stages:stages, explain:lines+(o.note?'<span class="st">'+o.note+"</span>":"")});
+}
+mkSolve("s1","x + 6 < 19","x",{sign:"<",n:13},["Start: x + 6 &lt; 19","Subtract 6 from both sides: x + 6 − 6 &lt; 19 − 6","<b>x &lt; 13</b> (open circle at 13, shade left)"],{graph:[8,15],inTest:true,note:"Check: 12 + 6 = 18 &lt; 19 ✅ but 13 + 6 = 19 is not less than 19, so 13 is left out."});
+mkSolve("s2","x - 4 >= 10","x",{sign:"≥",n:14},["Start: x − 4 ≥ 10","Add 4 to both sides: x − 4 + 4 ≥ 10 + 4","<b>x ≥ 14</b> (closed circle at 14, shade right)"],{note:"Check: 14 − 4 = 10 ≥ 10 ✅"});
+mkSolve("s3","14 <= 22 - x","x",{sign:"≤",n:8},["Start: 14 ≤ 22 − x","Add x to both sides, so there is no minus x: 14 + x ≤ 22 − x + x","So 14 + x ≤ 22","Subtract 14 from both sides: 14 + x − 14 ≤ 22 − 14","<b>x ≤ 8</b> (closed circle at 8, shade left)"],{graph:[4,11],inTest:true,note:"Check: 22 − 8 = 14 and 14 ≤ 14 ✅. 22 − 9 = 13 and 14 ≤ 13 ❌."});
+mkSolve("s4","18 <= 20 - x","x",{sign:"≤",n:2},["Start: 18 ≤ 20 − x","Add x to both sides: 18 + x ≤ 20 − x + x","So 18 + x ≤ 20","Subtract 18 from both sides: 18 + x − 18 ≤ 20 − 18","<b>x ≤ 2</b> (closed circle at 2, shade left)"],{note:"Check: 20 − 2 = 18 and 18 ≤ 18 ✅. 20 − 3 = 17 and 18 ≤ 17 ❌."});
+mkSolve("s5","3x <= 12","x",{sign:"≤",n:4},["Start: 3x ≤ 12","3x means 3 groups of x. Share 12 into 3 equal groups: 12 ÷ 3","<b>x ≤ 4</b>"],{note:"Check: 3 × 4 = 12 ≤ 12 ✅"});
+mkSolve("s6","x + 9 > 15","x",{sign:">",n:6},["Start: x + 9 &gt; 15","Subtract 9 from both sides: x + 9 − 9 &gt; 15 − 9","<b>x &gt; 6</b> (open circle at 6, shade right)"],{note:"Check: 7 + 9 = 16 &gt; 15 ✅ but 6 + 9 = 15 is not more than 15."});
+mkSolve("s7","2x + 3 < 15","x",{sign:"<",n:6},["Start: 2x + 3 &lt; 15","Subtract 3 from both sides: 2x + 3 − 3 &lt; 15 − 3, so 2x &lt; 12","2x means 2 groups of x. Share 12 into 2 groups: 12 ÷ 2","<b>x &lt; 6</b>"],{graph:[1,8],note:"Check: x = 5 → 2 × 5 + 3 = 13 &lt; 15 ✅"});
+mkSolve("s8","5x - 2 >= 18","x",{sign:"≥",n:4},["Start: 5x − 2 ≥ 18","Add 2 to both sides: 5x − 2 + 2 ≥ 18 + 2, so 5x ≥ 20","5x means 5 groups of x. Share 20 into 5 groups: 20 ÷ 5","<b>x ≥ 4</b>"],{note:"Check: x = 4 → 5 × 4 − 2 = 18 ≥ 18 ✅"});
+mkSolve("s9","10 <= 15 - x","x",{sign:"≤",n:5},["Start: 10 ≤ 15 − x","Add x to both sides: 10 + x ≤ 15 − x + x","So 10 + x ≤ 15","Subtract 10 from both sides: 10 + x − 10 ≤ 15 − 10","<b>x ≤ 5</b>"],{note:"Check: 15 − 5 = 10 and 10 ≤ 10 ✅"});
+mkSolve("s10","12 <= x + 5","x",{sign:"≥",n:7},["Start: 12 ≤ x + 5","Subtract 5 from both sides: 12 − 5 ≤ x + 5 − 5","7 ≤ x (the x is on the right!)","Rewrite with x on the LEFT: <b>x ≥ 7</b> (swap sides and flip the sign)"],{note:"Check: 7 + 5 = 12 and 12 ≤ 12 ✅"});
+(function(){
+  assert(mkFn("14 <= 22 - x","x")(8) && !mkFn("14 <= 22 - x","x")(9), "s11");
+  add({id:"s11", q:"To solve "+ineqHTML("14 ≤ 22 − x")+" without a negative x, what do you do FIRST?",
+    hint:"The “− x” is a take-away. How can you put the x back so it disappears from that side?",
+    stages:[MC([ch("Add x to both sides",true),ch("Subtract x from both sides",false),ch("Subtract 22 from both sides",false),ch("Add 14 to both sides",false)])],
+    explain:'<span class="st">Add x to both sides: 14 + x ≤ 22 − x + x. On the right, − x + x cancels out.</span><span class="st">Now it is 14 + x ≤ 22, and x is positive. Subtract 14 to finish: x ≤ 8.</span><span class="st">If you subtract 22 first you get 14 − 22, which is a negative number. Adding x first avoids that!</span>'});
+})();
+
+/* TOPIC 7: word problems */
+CUR_TOPIC = "story";
+function mkStory(id, text, v, rightSrc, wrongSrcs, ans, steps, o){
+  var f=mkFn(rightSrc, v);
+  assert(sameSet(f, ansFn(ans)), id+": story key mismatch for "+rightSrc);
+  var sols=intSol(f);
+  var cs=[{t:'<span class="ineq">'+esc(disp(rightSrc))+"</span>", ok:true, lab:disp(rightSrc)}];
+  wrongSrcs.forEach(function(w){ assert(!sameSet(f, mkFn(w,v)), id+": wrong choice equals right "+w); cs.push({t:'<span class="ineq">'+esc(disp(w))+"</span>", ok:false, lab:disp(w)}); });
+  var stages=[ {t:"mc", choices:cs, fixed:false, cls:"two", prompt:"1️⃣ Which inequality fits the story?"},
+               {t:"solve", v:v, ans:ans, prompt:"2️⃣ Solve it."} ];
+  if (o.graph) stages.push({t:"graph", ineq:v+" "+ans.sign+" "+ans.n, min:o.graph[0], max:o.graph[1], ans:graphOf(ans.sign, ans.n), prompt:"3️⃣ Graph the answer "+v+" "+ans.sign+" "+ans.n+"."});
+  if (o.num){
+    var want = o.num.kind==="max" ? Math.max.apply(null, sols) : Math.min.apply(null, sols);
+    assert(want===o.num.ans, id+": count answer mismatch "+want);
+    stages.push({t:"num", ans:want, pre:o.num.pre, post:o.num.post, prompt:"3️⃣ "+o.num.prompt});
+  }
+  var lines=steps.map(function(t,k){ return '<span class="st">'+(k===0?"":"⚖️ ")+t+"</span>"; }).join("");
+  add({id:id, inTest:o.inTest, q:text, hint:o.hint, src:rightSrc, v:v, stages:stages, explain:lines+'<span class="st">'+o.say+"</span>"});
+}
+mkStory("t1","🦸 Maya has <b>$24</b>. A comic book costs <b>$4</b>. She buys <b>c</b> comics.","c","4c <= 24",["4c >= 24","4 + c <= 24","c <= 24"],{sign:"≤",n:6},
+  ["Total cost 4 × c must be at most $24: 4c ≤ 24","4c means 4 groups of c. Share 24 into 4 equal groups: 24 ÷ 4","<b>c ≤ 6</b>"],
+  {graph:[0,7],inTest:true,hint:"“Costs $4 each” means 4 × c. She can spend up to $24, so the cost is ≤ 24.",say:"Maya can buy up to <b>6 comics</b>: 0, 1, 2, 3, 4, 5 or 6. 🎉"});
+mkStory("t2","📚 Liam has <b>$25</b> at the book fair. He already spent <b>$11</b>. He can spend <b>x</b> more dollars.","x","11 + x <= 25",["11 + x >= 25","11x <= 25","x <= 11 + 25"],{sign:"≤",n:14},
+  ["What he spent plus what he spends must be at most $25: 11 + x ≤ 25","Subtract 11 from both sides: 11 + x − 11 ≤ 25 − 11","<b>x ≤ 14</b> (closed circle at 14, shade left down to 0)"],
+  {graph:[9,16],inTest:true,hint:"Already spent $11 PLUS x more must be no more than $25.",say:"Liam can spend <b>$0 up to $14</b> more. 🎉"});
+mkStory("t3","📖 Ava has <b>30 minutes</b> for homework. Math takes <b>12 minutes</b>. She reads for <b>r</b> minutes.","r","12 + r <= 30",["12 + r >= 30","12r <= 30","r <= 12 + 30"],{sign:"≤",n:18},
+  ["Math time plus reading time must be at most 30: 12 + r ≤ 30","Subtract 12 from both sides: 12 + r − 12 ≤ 30 − 12","<b>r ≤ 18</b>"],
+  {num:{kind:"max",ans:18,pre:"Most minutes =",post:"min",prompt:"What is the MOST minutes Ava can read?"},hint:"12 minutes of math PLUS r minutes of reading cannot go over 30.",say:"Ava can read for up to <b>18 minutes</b>. 📖"});
+mkStory("t4","🔖 Sam has <b>20 cm</b> of ribbon. Each bookmark needs <b>4 cm</b>. He makes <b>b</b> bookmarks.","b","4b <= 20",["4b >= 20","4 + b <= 20","b <= 4"],{sign:"≤",n:5},
+  ["Ribbon used 4 × b must be at most 20 cm: 4b ≤ 20","4b means 4 groups of b. Share 20 into 4 equal groups: 20 ÷ 4","<b>b ≤ 5</b>"],
+  {num:{kind:"max",ans:5,pre:"Most bookmarks =",post:"",prompt:"What is the MOST bookmarks Sam can make?"},hint:"Each bookmark uses 4 cm, so b bookmarks use 4 × b cm.",say:"Sam can make up to <b>5 bookmarks</b>. 🔖"});
+mkStory("t5","🎮 Zoe needs <b>more than $30</b> to buy a game. She has <b>$18</b> and earns <b>m</b> more dollars.","m","18 + m > 30",["18 + m >= 30","18 + m < 30","18m > 30"],{sign:">",n:12},
+  ["Money she has: 18 + m must be MORE than 30: 18 + m &gt; 30","Subtract 18 from both sides: 18 + m − 18 &gt; 30 − 18","<b>m &gt; 12</b> (open circle at 12, shade right)"],
+  {num:{kind:"min",ans:13,pre:"Fewest dollars =",post:"",prompt:"What is the FEWEST whole dollars she can earn?"},hint:"“More than” has no “or equal to”. Exactly $12 would give her only $30.",say:"m &gt; 12 does not include 12, so the smallest whole number is <b>$13</b>. 🎮"});
+mkStory("t6","🛍️ Noah has <b>$20</b>. He buys <b>x</b> stickers for $1 each and wants to keep <b>at least $5</b>.","x","20 - x >= 5",["20 - x <= 5","20 + x >= 5","x - 20 >= 5"],{sign:"≤",n:15},
+  ["Money left: 20 − x must be at least 5: 20 − x ≥ 5","Add x to both sides (no negative x!): 20 − x + x ≥ 5 + x, so 20 ≥ 5 + x","Subtract 5 from both sides: 20 − 5 ≥ 5 + x − 5, so 15 ≥ x","Rewrite with x on the LEFT: <b>x ≤ 15</b>"],
+  {num:{kind:"max",ans:15,pre:"Most stickers =",post:"",prompt:"What is the MOST stickers Noah can buy?"},hint:"“At least $5 left” means 20 − x ≥ 5. Add x to both sides first.",say:"Noah can buy up to <b>15 stickers</b>. 🛍️"});
+mkStory("t7","🚌 A bus holds <b>at most 40 people</b>. <b>28</b> are on it. <b>p</b> more people get on.","p","28 + p <= 40",["28 + p >= 40","28p <= 40","p <= 28 + 40"],{sign:"≤",n:12},
+  ["People on the bus 28 + p must be at most 40: 28 + p ≤ 40","Subtract 28 from both sides: 28 + p − 28 ≤ 40 − 28","<b>p ≤ 12</b>"],
+  {num:{kind:"max",ans:12,pre:"Most people =",post:"",prompt:"How many MORE people can get on, at most?"},hint:"“At most 40” means ≤ 40.",say:"Up to <b>12 more people</b> can get on. 🚌"});
+QUESTIONS.forEach(checkOneOk);
+(function(){ var seen={}; QUESTIONS.forEach(function(q){ assert(!seen[q.id], "duplicate id "+q.id); seen[q.id]=1; }); })();
+
+/* ---------- lessons (animated intros) ---------- */
+function T(x,y,s,sz,fill,o){ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="bold" font-family="Arial,Helvetica,sans-serif" fill="'+(fill||"#2b2250")+'" text-anchor="'+(o.a||"middle")+'" class="'+(o.c||"")+'" style="--d:'+(o.d||0)+'s">'+s+"</text>"; }
+function svgWrap(h, inner){ return '<svg viewBox="0 0 720 '+h+'" role="img" aria-label="lesson picture">'+inner+"</svg>"; }
+function rowsSVG(title, rows){
+  var h=70+rows.length*68, s=T(360,42,title,30,"#4c1d95");
+  rows.forEach(function(r,k){
+    var y=70+k*68, bg=r[1]===true?"#dcfce7":r[1]===false?"#fee2e2":"#ede9fe", d=0.5+k*0.9;
+    s+='<g class="pop" style="--d:'+d+'s"><rect x="20" y="'+y+'" width="680" height="56" rx="16" fill="'+bg+'"/>'+T(44,y+40,r[0],34,"#2b2250",{a:"start"})+T(680,y+38,r[2],26,r[1]===false?"#b91c1c":"#14532d",{a:"end"})+"</g>";
+  });
+  return svgWrap(h, s);
+}
+function scale(o){
+  var tilt=o.tilt||0, yl=110-tilt, yr=110+tilt, s="";
+  s+='<polygon points="360,120 320,270 400,270" fill="#a78bfa"/><rect x="290" y="268" width="140" height="14" rx="7" fill="#7c3aed"/>';
+  s+='<line x1="120" y1="'+yl+'" x2="600" y2="'+yr+'" stroke="#4a2a8a" stroke-width="10" stroke-linecap="round"/><circle cx="360" cy="110" r="12" fill="#4a2a8a"/>';
+  function pan(cx, cy, items){
+    var r='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-80)+'" y2="'+(cy+95)+'" stroke="#4a2a8a" stroke-width="4"/><line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+80)+'" y2="'+(cy+95)+'" stroke="#4a2a8a" stroke-width="4"/>';
+    r+='<rect x="'+(cx-95)+'" y="'+(cy+95)+'" width="190" height="14" rx="7" fill="#7c3aed"/>';
+    var widths=items.map(function(it){ return it.k==="dots"?60:it.k==="bag"?56:90; }), tot=widths.reduce(function(a,b){return a+b+8;},-8), x=cx-tot/2;
+    items.forEach(function(it,k){
+      var w=widths[k], by=cy+95, cls=(it.v?"vanish":(it.p?"pop":"")), st=' style="--d:'+(it.d||0)+'s"', g='<g class="'+cls+'"'+st+">";
+      if (it.k==="bag") g+='<rect x="'+x+'" y="'+(by-56)+'" width="56" height="56" rx="14" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>'+T(x+28,by-18,it.t,30,"#3a2200");
+      else if (it.k==="dots"){ for (var j=0;j<it.n;j++) g+='<circle cx="'+(x+12+(j%3)*18)+'" cy="'+(by-14-Math.floor(j/3)*22)+'" r="8" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>'; }
+      else g+='<rect x="'+x+'" y="'+(by-56)+'" width="90" height="56" rx="12" fill="#86efac" stroke="#15803d" stroke-width="3"/>'+T(x+45,by-18,it.t,30,"#14532d");
+      r+=g+"</g>"; x+=w+8;
+    });
+    return r;
+  }
+  s+=pan(150, yl, o.left)+pan(570, yr, o.right);
+  if (o.sign) s+=T(360,70,o.sign,64,"#db2777",{c:"pop",d:o.sd||0});
+  return svgWrap(300, s);
+}
+function stepsSVG(title, lines){
+  var h=70+lines.length*56, s=T(360,40,title,28,"#4c1d95");
+  lines.forEach(function(l,k){
+    var y=70+k*56;
+    s+='<g class="fade" style="--d:'+(0.4+k*1.0)+'s"><rect x="20" y="'+y+'" width="680" height="46" rx="14" fill="'+(l[2]||"#f5f3ff")+'"/>'+T(40,y+33,l[0],28,"#2b2250",{a:"start"})+T(690,y+32,l[1],22,"#7c3aed",{a:"end"})+"</g>";
+  });
+  return svgWrap(h, s);
+}
+var LESSONS = {
+  words:[
+    {svg:function(){ return svgWrap(240, T(170,160,"3",64,"#2563eb",{c:"pop",d:.2})+T(360,175,"&lt;",130,PINK,{c:"pop pulse",d:.8})+T(550,170,"8",120,"#2563eb",{c:"pop",d:1.4})+T(360,225,"the sign opens toward the BIGGER number",26,"#6b21a8",{c:"fade",d:2})); },
+     text:"An <b>inequality</b> compares two numbers that are not the same size. The sign is like a hungry mouth 🐊: it opens toward the <b>bigger</b> number. 3 &lt; 8 says “3 is less than 8”."},
+    {svg:function(){ return rowsSVG("Four signs, four phrases",[["&lt;",null,"is less than"],["&gt;",null,"is greater than"],["≤",null,"is less than or equal to"],["≥",null,"is greater than or equal to"]]); },
+     text:"A <b>line under the sign</b> means “<b>or equal to</b>”. So ≤ and ≥ include the number itself. &lt; and &gt; do not."},
+    {svg:function(){ return svgWrap(250, T(150,130,"4 &lt; n",78,"#2563eb",{c:"pop",d:.3})+T(360,130,"🔁",64,"#db2777",{c:"pulse",d:.8})+T(570,130,"n &gt; 4",78,"#059669",{c:"pop",d:1.2})+T(360,215,"swap the sides → flip the sign",28,"#6b21a8",{c:"fade",d:1.8})); },
+     text:"<b>4 &lt; n</b> reads “4 is less than n”. It means the same as <b>n &gt; 4</b>: “n is greater than 4”. When you swap the two sides, flip the sign so it still opens toward the bigger number."}
+  ],
+  works:[
+    {svg:function(){ return rowsSVG("Is  x ≤ 14  true for…?",[["11 ≤ 14",true,"✅ TRUE, so 11 works"],["16 ≤ 14",false,"❌ FALSE, so 16 does not"],["6 ≤ 14",true,"✅ TRUE, so 6 works"]]); },
+     text:"A number <b>works</b> (is a <b>solution</b>) if the inequality is <b>TRUE</b> when you put it in place of the letter. Try each number!"},
+    {svg:function(){ return rowsSVG("Watch the boundary number!",[["14 ≤ 14",true,"✅ TRUE: “or equal to” counts"],["18 &lt; 18",false,"❌ FALSE: no “equal”"]]); },
+     text:"The number <b>in</b> the inequality is the tricky one. With ≤ or ≥ it <b>works</b> (14 ≤ 14 ✅). With &lt; or &gt; it does <b>not</b> work (18 &lt; 18 ❌)."},
+    {svg:function(){ return rowsSVG("8 ≥ x means x ≤ 8",[["8 ≥ 0",true,"✅ 0 works"],["8 ≥ 8",true,"✅ 8 works"],["8 ≥ 13",false,"❌ 13 does not"]]); },
+     text:"When the number is on the <b>left</b>, like <b>8 ≥ x</b>, read it carefully: “8 is greater than or equal to x”, so x is 8 or <b>smaller</b>. Rewrite it as x ≤ 8."}
+  ],
+  between:[
+    {svg:function(){ return nl({min:13,max:26,rays:[],segs:[{a:15,b:24}],circles:[{n:15,closed:false},{n:24,closed:false}],hl:range(16,23),anim:true,d:.4,hd:1.2,cd:.2,h:140,y:70})+T0('15 &lt; L &lt; 24'); },
+     text:"A ribbon is <b>longer than 15</b> and <b>shorter than 24</b>: <b>15 &lt; L &lt; 24</b>. Both ends are <b>open circles</b>, so 15 and 24 are left out. The whole-number lengths are 16, 17, 18, 19, 20, 21, 22, 23."},
+    {svg:function(){ var s=T(360,40,"How many whole numbers from 16 to 23?",28,"#4c1d95"); range(16,23).forEach(function(n,k){ s+='<g class="pop" style="--d:'+(0.3+k*0.35)+'s"><rect x="'+(24+k*84)+'" y="80" width="72" height="72" rx="16" fill="#fbcfe8" stroke="#db2777" stroke-width="4"/>'+T(60+k*84,128,n,34,"#831843")+"</g>"; }); s+=T(360,205,"23 − 16 + 1 = 8 numbers",32,"#059669",{c:"fade",d:3.4}); return svgWrap(240,s); },
+     text:"To count the numbers from 16 to 23, do <b>23 − 16 + 1 = 8</b>. We add 1 because we count <b>both</b> the first and the last number."}
+  ],
+  dots:[
+    {svg:function(){ return '<div style="width:100%">'+nl({min:0,max:10,rays:[{n:5,dir:"L"}],circles:[{n:5,closed:false}],anim:true,h:110,y:48,ly:34})+'</div>'+T0('x &lt; 5 : open circle ⚪ (5 is NOT included)')+'<div style="width:100%">'+nl({min:0,max:10,rays:[{n:5,dir:"L"}],circles:[{n:5,closed:true}],anim:true,d:2,cd:1.6,h:110,y:48,ly:34})+'</div>'+T0('x ≤ 5 : closed circle ⚫ (5 IS included)'); },
+     text:"<b>Open circle ⚪</b> = the number is <b>not included</b> (x &lt; 5 stops just before 5). <b>Closed circle ⚫</b> = the number <b>is included</b> (x ≤ 5 includes 5 itself)."},
+    {svg:function(){ var s=T(360,42,"Match the signs to the dots",30,"#4c1d95");
+        s+='<g class="pop" style="--d:.4s"><rect x="20" y="70" width="680" height="90" rx="18" fill="#ede9fe"/>'+T(120,134,"&lt;  &gt;",54,"#4c1d95")+'<circle cx="320" cy="115" r="22" fill="#fff" stroke="'+PINK+'" stroke-width="8"/>'+T(360,106,"Open",28,"#4c1d95",{a:"start"})+T(360,140,"number NOT included",22,"#6b21a8",{a:"start"})+"</g>";
+        s+='<g class="pop" style="--d:1.4s"><rect x="20" y="180" width="680" height="90" rx="18" fill="#fce7f3"/>'+T(120,244,"≤  ≥",54,"#9d174d")+'<circle cx="320" cy="225" r="22" fill="'+PINK+'" stroke="'+PINK+'" stroke-width="8"/>'+T(360,216,"Closed (shaded)",28,"#9d174d",{a:"start"})+T(360,250,"number IS included",22,"#9d174d",{a:"start"})+"</g>";
+        return svgWrap(290,s); },
+     text:"<b>&lt; and &gt;</b> → <b>open</b> circle. <b>≤ and ≥</b> → <b>closed</b> (shaded) circle. The line under the sign means “or equal to”, so the number gets filled in."}
+  ],
+  graph:[
+    {svg:function(){ return nl({min:0,max:12,rays:[{n:8,dir:"L"}],circles:[{n:8,closed:true}],anim:true,d:1.6,cd:.9,h:140,y:70})+T0('x ≤ 8'); },
+     text:"<b>Graph it in 3 taps:</b><br>1️⃣ Tap the <b>boundary number</b> (8).<br>2️⃣ Pick <b>open or closed</b> (≤ has a line, so closed).<br>3️⃣ Pick the <b>arrow</b> direction (the numbers that work: 8 and smaller, so left)."},
+    {svg:function(){ return svgWrap(300, T(170,90,"8 ≥ x",80,"#7c3aed",{c:"pop",d:.3})+T(360,150,"⬇ rewrite so x is on the LEFT",28,"#6b21a8",{c:"fade",d:1.2})+T(190,240,"x ≤ 8",90,"#059669",{c:"pop",d:2})+T(520,235,"◀",90,PINK,{c:"pop pulse",d:2.6})); },
+     text:"The <b>side the x is on matters!</b> Rewrite <b>8 ≥ x</b> as <b>x ≤ 8</b> (swap the sides, flip the sign) before you graph. Now x is on the left."},
+    {svg:function(){ return svgWrap(250, T(180,110,"x &lt; 5",80,"#2563eb",{c:"pop",d:.3})+T(180,200,"points ◀ left",34,PINK,{c:"fade",d:1})+T(540,110,"x &gt; 5",80,"#2563eb",{c:"pop",d:1.6})+T(540,200,"points ▶ right",34,PINK,{c:"fade",d:2.3})); },
+     text:"💡 <b>Tip:</b> when x is on the <b>left</b>, the sign points the <b>same way as the arrow</b>. x &lt; 5 points left, so the arrow goes left. x &gt; 5 points right, so the arrow goes right."}
+  ],
+  solve:[
+    {svg:function(){ return scale({tilt:14,sign:"&lt;",left:[{k:"bag",t:"x"},{k:"dots",n:6,v:true,d:2}],right:[{k:"block",t:"13"},{k:"dots",n:6,v:true,d:2}]}); },
+     text:"Think of a <b>balance scale</b> ⚖️. In <b>x + 6 &lt; 19</b>, take <b>6 away from both sides</b> (what you do to one side, you do to the other!). The left has just <b>x</b>, the right has <b>19 − 6 = 13</b>. So <b>x &lt; 13</b>."},
+    {svg:function(){ return stepsSVG("14 ≤ 22 − x   (no negative x!)",[["14 ≤ 22 − x","start"],["14 + x ≤ 22 − x + x","add x to BOTH sides","#dcfce7"],["14 + x ≤ 22","− x + x cancels out"],["x ≤ 22 − 14","subtract 14 from BOTH sides","#dcfce7"],["x ≤ 8","✅ closed circle at 8, shade left","#fef9c3"]]); },
+     text:"For <b>number ≤ number − x</b>, <b>add x to both sides first</b>. The “− x” disappears and you never have to deal with a negative x. Then subtract to finish: <b>x ≤ 8</b>."},
+    {svg:function(){ var s=T(360,40,"2x + 3 &lt; 15",34,"#4c1d95");
+        s+='<g class="fade" style="--d:.4s">'+T(360,92,"subtract 3 from both sides → 2x &lt; 12",26,"#6b21a8")+"</g>";
+        s+='<g class="pop" style="--d:1.4s"><rect x="60" y="120" width="600" height="64" rx="12" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/>'+T(360,164,"12",36,"#14532d")+"</g>";
+        s+='<g class="pop" style="--d:2.4s"><rect x="60" y="205" width="296" height="64" rx="12" fill="#fde68a" stroke="#b45309" stroke-width="4"/>'+T(208,248,"x",36,"#3a2200")+'<rect x="364" y="205" width="296" height="64" rx="12" fill="#fde68a" stroke="#b45309" stroke-width="4"/>'+T(512,248,"x",36,"#3a2200")+"</g>";
+        s+=T(360,300,"2 groups of x share 12, so x &lt; 6",28,"#059669",{c:"fade",d:3.4});
+        return svgWrap(320,s); },
+     text:"With two steps, undo them one at a time like the <b>balance model</b>. <b>2x + 3 &lt; 15</b>: subtract 3 from both sides → <b>2x &lt; 12</b>. 2x means 2 groups of x, so share 12 into 2 groups: <b>x &lt; 6</b>."}
+  ],
+  story:[
+    {svg:function(){ return rowsSVG("Word clues",[["at most · no more than · up to",null,"≤"],["at least · no less than",null,"≥"],["less than · fewer than · shorter than",null,"&lt;"],["more than · longer than",null,"&gt;"]]); },
+     text:"Look for the <b>clue words</b> in the story. “At most” means the biggest it can be → ≤. “At least” → ≥. “Less than” → &lt;, “more than” → &gt;. Then: <b>write it, solve it, say the answer</b>."},
+    {svg:function(){ var s=T(360,36,"Maya has $24 · comics cost $4 each",28,"#4c1d95");
+        s+='<rect x="30" y="56" width="660" height="50" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>'+T(360,92,"$24",30,"#0c4a6e");
+        range(0,5).forEach(function(k){ s+='<g class="pop" style="--d:'+(0.6+k*0.5)+'s"><rect x="'+(30+k*110)+'" y="124" width="106" height="70" rx="12" fill="#fbcfe8" stroke="#db2777" stroke-width="4"/>'+T(83+k*110,170,"📕 $4",28,"#831843")+"</g>"; });
+        s+=T(360,236,"4c ≤ 24  →  c ≤ 6",38,"#059669",{c:"fade",d:3.8})+T(360,274,"0 to 6 comics",26,"#6b21a8",{c:"fade",d:4.3});
+        return svgWrap(290,s); },
+     text:"<b>Maya</b> can spend <b>at most $24</b>. Each comic costs $4, so the cost is <b>4 × c</b>. Write <b>4c ≤ 24</b>. Share 24 into groups of 4: <b>c ≤ 6</b>. She can buy 0, 1, 2, 3, 4, 5 or 6 comics."}
+  ]
+};
+function T0(label){ return '<div style="font-size:clamp(20px,3.4vw,30px);font-weight:bold;color:#4c1d95;text-align:center">'+label+"</div>"; }
+
+/* ---------- progress ---------- */
+function loadProg(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
+function saveProg(p){ try { localStorage.setItem(KEY, JSON.stringify(p)); } catch(e){} }
+function getProg(){
+  var p = loadProg();
+  if (!p || typeof p !== "object") p = {};
+  if (typeof p.stars !== "number") p.stars = 0;
+  if (!Array.isArray(p.missed)) p.missed = [];
+  if (typeof p.bestFull !== "number") p.bestFull = -1;
+  return p;
+}
+function addMissed(id){ var p=getProg(); if (p.missed.indexOf(id)===-1) p.missed.push(id); saveProg(p); }
+function clearMissed(id){ var p=getProg(); p.missed=p.missed.filter(function(x){ return x!==id; }); saveProg(p); }
+function addStar(){ var p=getProg(); p.stars++; saveProg(p); updatePills(); }
+function updatePills(){
+  var p=getProg();
+  $("starCount").textContent=p.stars; $("playStars").textContent=p.stars;
+  $("bestScore").textContent = p.bestFull>=0 ? (p.bestFull+"/20") : "—";
+  var n=p.missed.filter(qById).length;
+  $("mMiss").disabled = n===0;
+  $("missHint").textContent = n===0 ? "Questions you missed will show up here" : (n+" question"+(n===1?"":"s")+" to practise");
+}
+
+var state={mode:"menu",queue:[],index:0,correct:0,answers:[],kind:"topic",topicId:null,locked:false};
+var cur=null, pendingTopic=null, lesson={topic:null,i:0};
+function showScreen(id){ ["start","intro","play","end"].forEach(function(s){ $(s).classList.toggle("on", s===id); }); }
+
+function renderMenu(){
+  var box=$("topics"); box.innerHTML="";
+  TOPICS.forEach(function(t){
+    var n=QUESTIONS.filter(function(q){ return q.topic===t.id; }).length;
+    var b=document.createElement("button");
+    b.className="topic "+t.cls; b.setAttribute("data-topic",t.id);
+    b.innerHTML=t.emoji+" "+esc(t.name)+"<small>"+n+" questions</small>";
+    b.addEventListener("click", function(){ openLesson(t.id); });
+    box.appendChild(b);
+  });
+  updatePills();
+}
+function buildFull(){
+  var out=[];
+  Object.keys(FULL_MIX).forEach(function(tid){
+    var pool=shuffle(QUESTIONS.filter(function(q){ return q.topic===tid; }));
+    var pref=pool.filter(function(q){ return q.inTest; }), rest=pool.filter(function(q){ return !q.inTest; });
+    out=out.concat(pref.concat(rest).slice(0,FULL_MIX[tid]));
+  });
+  return shuffle(out);
+}
+
+/* lesson screen */
+function openLesson(tid){ lesson={topic:tid,i:0}; showScreen("intro"); drawLesson(); }
+function drawLesson(){
+  var t=topicById(lesson.topic), scenes=LESSONS[lesson.topic], sc=scenes[lesson.i];
+  $("introTitle").textContent=t.emoji+" "+t.name;
+  $("introStage").innerHTML=sc.svg(); $("introText").innerHTML=sc.text;
+  var d=""; scenes.forEach(function(_,k){ d+='<i class="'+(k===lesson.i?"on":"")+'"></i>'; }); $("introDots").innerHTML=d;
+  $("introBack").style.visibility = lesson.i>0 ? "visible" : "hidden";
+  var last = lesson.i===scenes.length-1;
+  $("introNext").classList.toggle("hidden", last);
+  $("introGo").classList.remove("hidden");
+  $("introGo").textContent = last ? "Let's practise! ✏️" : "Skip to questions ✏️";
+  $("introGo").className = last ? "btn next" : "btn ghost";
+  document.querySelector(".icard").scrollTop=0;
+}
+$("introNext").addEventListener("click", function(){ lesson.i++; drawLesson(); });
+$("introBack").addEventListener("click", function(){ lesson.i--; drawLesson(); });
+$("introReplay").addEventListener("click", drawLesson);
+$("introHome").addEventListener("click", function(){ renderMenu(); showScreen("start"); });
+$("introGo").addEventListener("click", function(){ startRound("topic", lesson.topic); });
+
+function startRound(kind, topicId){
+  var list;
+  if (kind==="topic") list=QUESTIONS.filter(function(q){ return q.topic===topicId; });
+  else if (kind==="full") list=buildFull();
+  else if (kind==="missed"){
+    list=getProg().missed.map(qById).filter(Boolean);
+    if (!list.length){ updatePills(); return; }
+  } else list=QUESTIONS.slice();
+  if (kind!=="full") list=shuffle(list);
+  state={mode:"play",queue:list,index:0,correct:0,answers:[],kind:kind,topicId:topicId||null,locked:false};
+  showScreen("play");
+  renderQuestion();
+}
+
+/* ---------- rendering a question ---------- */
+function renderQuestion(){
+  var q=state.queue[state.index], total=state.queue.length;
+  state.locked=false; cur={q:q, si:0, allOk:true, log:[]};
+  $("qNum").textContent="Question "+(state.index+1)+" of "+total;
+  $("qBar").style.width=(state.index/total*100)+"%";
+  var t=topicById(q.topic);
+  $("topicTag").textContent=t.emoji+" "+t.name;
+  $("feedback").classList.add("hidden");
+  $("hintBox").classList.add("hidden"); $("hintBox").innerHTML="";
+  $("hintBtn").classList.toggle("hidden", !q.hint);
+  $("qText").innerHTML=q.q; $("qText").setAttribute("data-qid",q.id);
+  $("qVisual").innerHTML=q.visual||""; $("qLog").innerHTML=""; $("qBody").innerHTML="";
+  $("qscroll").scrollTop=0;
+  renderStage();
+}
+$("hintBtn").addEventListener("click", function(){
+  var q=cur&&cur.q; if (!q) return;
+  var hb=$("hintBox");
+  if (hb.classList.contains("hidden")){
+    var h=q.hint;
+    hb.innerHTML=(q.balHint?"💡 <b>Balance steps</b> ⚖️ (what you do to one side, do to the other):":"💡 ")+(q.balHint?"":esc(h)); 
+    if (q.balHint) hb.innerHTML+=h;
+    hb.classList.remove("hidden");
+  } else hb.classList.add("hidden");
+});
+function renderStage(){
+  var q=cur.q, s=q.stages[cur.si]; cur.stage=s;
+  var body=$("qBody"); body.innerHTML="";
+  if (s.prompt){ var p=document.createElement("div"); p.className="prompt"; p.textContent=s.prompt; body.appendChild(p); }
+  if (s.t==="mc") stageMC(s, body);
+  else if (s.t==="pick") stagePick(s, body);
+  else if (s.t==="num") stageNum(s, body);
+  else if (s.t==="solve") stageSolve(s, body);
+  else if (s.t==="graph") stageGraph(s, body);
+}
+/* called when a stage is answered */
+function stageDone(ok, text){
+  var q=cur.q, last = cur.si===q.stages.length-1;
+  if (!ok) cur.allOk=false;
+  if (q.stages.length>1){
+    var d=document.createElement("div"); d.className=ok?"":"no"; d.textContent=(ok?"✅ ":"✏️ ")+text; $("qLog").appendChild(d);
+  }
+  if (last){ finish(cur.allOk, text); return; }
+  state.locked=true;
+  var wrap=document.createElement("div"); wrap.className="stepnext";
+  var b=document.createElement("button"); b.className="btn next"; b.id="stepNext"; b.textContent="Next step ➡";
+  b.addEventListener("click", function(){ cur.si++; state.locked=false; renderStage(); $("qscroll").scrollTop=0; });
+  wrap.appendChild(b); $("qBody").appendChild(wrap);
+  setTimeout(function(){ try { wrap.scrollIntoView({block:"nearest", behavior:"smooth"}); } catch(e){} }, 50);
+}
+
+/* multiple choice */
+function stageMC(s, body){
+  var box=document.createElement("div"); box.className="choices "+(s.cls||"");
+  var list = s.fixed ? s.choices : shuffle(s.choices);
+  var right=s.choices.filter(function(c){ return c.ok; })[0];
+  list.forEach(function(c){
+    var b=document.createElement("button"); b.className="choice"; b.innerHTML=c.t; b.setAttribute("data-ok",c.ok?"1":"0");
+    b.addEventListener("click", function(){
+      if (state.locked) return;
+      Array.prototype.forEach.call(box.querySelectorAll(".choice"), function(x){ x.disabled=true; if (x.getAttribute("data-ok")==="1") x.classList.add("right"); });
+      if (!c.ok) b.classList.add("wrong");
+      stageDone(!!c.ok, right.lab);
+    });
+    box.appendChild(b);
+  });
+  body.appendChild(box);
+}
+
+/* pick several chips */
+function stagePick(s, body){
+  var sel={}, seq=document.createElement("div"); seq.className="seq";
+  var count=document.createElement("span"); count.className="counter";
+  function upd(){ var n=Object.keys(sel).length; count.textContent=n+" selected"; go.disabled=n===0; }
+  s.items.forEach(function(it){
+    var b=document.createElement("button"); b.className="chip"+(s.kind==="sign"?" sign":""); b.textContent=it; b.setAttribute("data-v",it);
+    b.addEventListener("click", function(){ if (state.locked) return; if (sel[it]){ delete sel[it]; b.classList.remove("sel"); } else { sel[it]=1; b.classList.add("sel"); } upd(); });
+    seq.appendChild(b);
+  });
+  var row=document.createElement("div"); row.className="checkrow";
+  var go=document.createElement("button"); go.className="btn next"; go.id="pickCheck"; go.textContent="Check ✓";
+  go.addEventListener("click", function(){
+    if (state.locked) return;
+    var allOk=true;
+    Array.prototype.forEach.call(seq.querySelectorAll(".chip"), function(b){
+      var v=b.getAttribute("data-v"), should=s.ok.map(String).indexOf(v)>-1, chosen=!!sel[v];
+      b.disabled=true; b.classList.remove("sel");
+      if (should && chosen) b.classList.add("right");
+      else if (should && !chosen){ b.classList.add("miss"); allOk=false; }
+      else if (!should && chosen){ b.classList.add("wrong"); allOk=false; }
+    });
+    row.classList.add("hidden");
+    stageDone(allOk, "Right answer: "+s.ok.join(", "));
+  });
+  row.appendChild(count); row.appendChild(go);
+  body.appendChild(seq); body.appendChild(row); upd();
+}
+
+/* on-screen keypad */
+function keypad(onKey){
+  var kp=document.createElement("div"); kp.className="keypad";
+  ["1","2","3","4","5","⌫","6","7","8","9","0","✓"].forEach(function(k){
+    var b=document.createElement("button"); b.className="key"+(k==="✓"?" go":k==="⌫"?" del":""); b.textContent=k; b.setAttribute("data-k",k);
+    if (k==="✓") b.id="keyGo";
+    b.addEventListener("click", function(){ if (!state.locked) onKey(k); });
+    kp.appendChild(b);
+  });
+  return kp;
+}
+function typeInto(val, k){ if (k==="⌫") return val.slice(0,-1); if (val.length>=3) return val; return (val==="0"?"":val)+k; }
+
+function stageNum(s, body){
+  var val="", row=document.createElement("div"); row.className="eqrow";
+  var pre=s.pre?'<span class="txt">'+esc(s.pre)+"</span>":"", post=s.post?'<span class="txt">'+esc(s.post)+"</span>":"";
+  row.innerHTML=pre+'<div class="fld act" id="numFld">&nbsp;</div>'+post;
+  var fld=row.querySelector("#numFld");
+  var kp=keypad(function(k){
+    if (k==="✓"){ if (val==="") return; grade(); return; }
+    val=typeInto(val,k); paint();
+  });
+  var go=kp.querySelector("#keyGo");
+  function paint(){ fld.innerHTML=val===""?"&nbsp;":esc(val); go.disabled=val===""; }
+  function grade(){
+    var ok=String(s.ans)===val;
+    fld.classList.remove("act"); fld.classList.add(ok?"right":"wrong");
+    if (!ok) fld.innerHTML='<span class="old">'+esc(val)+"</span>"+s.ans;
+    kp.classList.add("hidden");
+    stageDone(ok, ((s.pre?s.pre+" ":"")+s.ans+(s.post?" "+s.post:"")).trim());
+  }
+  body.appendChild(row); body.appendChild(kp); paint();
+}
+
+/* solve: pick the sign, type the number */
+function stageSolve(s, body){
+  var sign=null, val="", row=document.createElement("div"); row.className="eqrow";
+  row.innerHTML='<span class="lbl">'+esc(s.v)+'</span><div class="signs" id="signRow"></div><div class="fld act" id="numFld">&nbsp;</div>';
+  var sr=row.querySelector("#signRow"), fld=row.querySelector("#numFld");
+  ["<","≤",">","≥"].forEach(function(sg){
+    var b=document.createElement("button"); b.className="chip sign"; b.textContent=sg; b.setAttribute("data-sign",sg);
+    b.addEventListener("click", function(){ if (state.locked) return; sign=sg; Array.prototype.forEach.call(sr.children,function(x){ x.classList.toggle("sel", x===b); }); paint(); });
+    sr.appendChild(b);
+  });
+  var hint=document.createElement("div"); hint.className="gsay"; hint.textContent="Tap a sign, then type the number. Write it with "+s.v+" on the left.";
+  var kp=keypad(function(k){
+    if (k==="✓"){ if (val===""||!sign) return; grade(); return; }
+    val=typeInto(val,k); paint();
+  });
+  var go=kp.querySelector("#keyGo");
+  function paint(){ fld.innerHTML=val===""?"&nbsp;":esc(val); go.disabled=(val===""||!sign); }
+  function grade(){
+    var ok = sign===s.ans.sign && String(s.ans.n)===val;
+    fld.classList.remove("act"); fld.classList.add(ok?"right":"wrong");
+    Array.prototype.forEach.call(sr.children,function(x){ x.disabled=true; var g=x.getAttribute("data-sign"); x.classList.remove("sel"); if (g===s.ans.sign) x.classList.add("right"); else if (g===sign) x.classList.add("wrong"); });
+    if (!ok) fld.innerHTML='<span class="old">'+esc(val)+"</span>"+s.ans.n;
+    kp.classList.add("hidden"); hint.classList.add("hidden");
+    stageDone(ok, "Answer: "+s.v+" "+s.ans.sign+" "+s.ans.n);
+  }
+  body.appendChild(row); body.appendChild(hint); body.appendChild(kp); paint();
+}
+
+/* graph it: tap the number, open/closed, arrow */
+function stageGraph(s, body){
+  var g={b:null,closed:null,dir:null}, wrap=document.createElement("div"); wrap.className="gwrap";
+  var box=document.createElement("div"); box.style.width="100%"; box.style.display="flex"; box.style.justifyContent="center";
+  var say=document.createElement("div"); say.className="gsay";
+  var btns=document.createElement("div"); btns.className="gsteps";
+  btns.innerHTML='<button class="gb" id="gOpen" data-c="open">'+MINI_OPEN+' Open circle</button><button class="gb" id="gClosed" data-c="closed">'+MINI_CLOSED+' Closed circle</button><button class="gb" id="gL" data-d="L">⬅ Arrow left</button><button class="gb" id="gR" data-d="R">Arrow right ➡</button>';
+  var row=document.createElement("div"); row.className="checkrow";
+  var go=document.createElement("button"); go.className="btn next"; go.id="gCheck"; go.textContent="Check ✓"; row.appendChild(go);
+  function draw(){
+    var o={min:s.min,max:s.max,tap:true,sel:g.b,label:"number line, tap a number",circles:[],rays:[]};
+    if (g.b!==null){ o.circles.push({n:g.b,closed:g.closed}); if (g.dir) o.rays.push({n:g.b,dir:g.dir}); }
+    box.innerHTML=nl(o);
+    ["gOpen","gClosed","gL","gR"].forEach(function(id){ var e=btns.querySelector("#"+id); e.classList.toggle("sel", (id==="gOpen"&&g.closed===false)||(id==="gClosed"&&g.closed===true)||(id==="gL"&&g.dir==="L")||(id==="gR"&&g.dir==="R")); });
+    var miss=[]; if (g.b===null) miss.push("tap the boundary number"); if (g.closed===null) miss.push("pick open or closed"); if (!g.dir) miss.push("pick the arrow"); 
+    say.textContent = miss.length ? "👉 Still to do: "+miss.join(", ") : "Looks ready! Tap Check ✓";
+    go.disabled = miss.length>0;
+  }
+  box.addEventListener("click", function(e){ if (state.locked) return; var t=e.target; if (t && t.getAttribute && t.getAttribute("data-n")!==null){ g.b=+t.getAttribute("data-n"); draw(); } });
+  btns.addEventListener("click", function(e){
+    if (state.locked) return; var b=e.target.closest("button"); if (!b) return;
+    if (b.getAttribute("data-c")) g.closed = b.getAttribute("data-c")==="closed";
+    if (b.getAttribute("data-d")) g.dir = b.getAttribute("data-d");
+    draw();
+  });
+  go.addEventListener("click", function(){
+    if (state.locked || go.disabled) return;
+    var a=s.ans, okB=g.b===a.b, okC=g.closed===a.closed, okD=g.dir===a.dir, ok=okB&&okC&&okD;
+    var notes=[(okB?"✅":"✏️")+" Boundary number "+a.b, (okC?"✅":"✏️")+" "+(a.closed?"Closed":"Open")+" circle", (okD?"✅":"✏️")+" Arrow "+(a.dir==="L"?"left":"right")];
+    box.innerHTML=nlGraph(a,s.min,s.max);
+    btns.classList.add("hidden"); row.classList.add("hidden");
+    say.textContent = ok ? "Perfect graph! 🎉" : "Here is the right graph. "+notes.join("  ·  ");
+    stageDone(ok, s.ineq+": "+graphLab(a));
+  });
+  wrap.appendChild(box); wrap.appendChild(say); wrap.appendChild(btns); wrap.appendChild(row);
+  body.appendChild(wrap); draw();
+}
+
+/* ---------- grading ---------- */
+function finish(ok, ansText){
+  state.locked=true;
+  var q=cur.q, multi=q.stages.length>1;
+  state.answers.push({id:q.id, ok:ok});
+  if (ok){ state.correct++; addStar(); clearMissed(q.id); } else addMissed(q.id);
+  var fb=$("feedback");
+  fb.className="feedback "+(ok?"good":"oops");
+  $("fbTitle").innerHTML = ok ? ('<span class="star-pop">⭐</span> '+CHEERS[Math.floor(Math.random()*CHEERS.length)]) : OOPS[Math.floor(Math.random()*OOPS.length)];
+  var fa=$("fbAns");
+  if (!ok && !multi && ansText){ fa.textContent="✏️ "+ansText; fa.classList.remove("hidden"); } else fa.classList.add("hidden");
+  $("fbText").innerHTML=q.explain;
+  $("nextBtn").textContent = state.index+1>=state.queue.length ? "See my score 🏆" : "Next ➡";
+  fb.classList.remove("hidden");
+  setTimeout(function(){ try { fb.scrollIntoView({block:"nearest", behavior:"smooth"}); } catch(e){} }, 50);
+}
+function nextQ(){ if (state.index+1>=state.queue.length) endRound(); else { state.index++; renderQuestion(); } }
+
+function endRound(){
+  $("qBar").style.width="100%";
+  var total=state.queue.length, score=state.correct, pct=total?score/total:0;
+  if (state.kind==="full"){ var p=getProg(); if (score>p.bestFull){ p.bestFull=score; saveProg(p); } }
+  updatePills();
+  var title,msg;
+  if (pct===1){ title="PERFECT, Vera!! 🏆🌟"; msg="You are an inequalities superstar! Every answer was right! 🦄"; }
+  else if (pct>=0.8){ title="Wow, amazing work! 🎉"; msg="You're so ready for your test! Just peek at any missed ones. 💖"; }
+  else if (pct>=0.6){ title="Great practice! 💪"; msg="Practise the ones you missed and you'll be unbeatable! 🌈"; }
+  else { title="Good try, Vera! 🌈"; msg="Inequalities take practice. Let's try the tricky ones again. You've got this! 💖"; }
+  $("endTitle").textContent=title;
+  $("endScore").textContent=score+" / "+total;
+  $("endStars").textContent= score ? (score>12 ? ("⭐ × "+score) : new Array(score+1).join("⭐")) : "🌱";
+  $("endText").textContent=msg;
+  var missed=state.answers.filter(function(a){ return !a.ok; });
+  var ul=$("endMiss"); ul.innerHTML="";
+  if (missed.length){
+    var h=document.createElement("li"); h.style.background="transparent"; h.style.fontWeight="bold"; h.textContent="Let's look at these again:"; ul.appendChild(h);
+    missed.forEach(function(a){
+      var q=qById(a.id), li=document.createElement("li");
+      var d=document.createElement("div"); d.innerHTML=q.q;
+      li.textContent="🔹 "+topicById(q.topic).name+": "+d.textContent; ul.appendChild(li);
+    });
+  }
+  $("missBtn").classList.toggle("hidden", missed.length===0);
+  $("missBtn").onclick=function(){ startRound("missed"); };
+  $("againBtn").onclick=function(){ startRound(state.kind, state.topicId); };
+  showScreen("end");
+  if (pct>=0.8) confetti();
+}
+function confetti(){
+  var bits=["⭐","🎉","🌟","✨","⚖️","🏆","💖","🦄"];
+  for (var i=0;i<22;i++){
+    var s=document.createElement("div"); s.className="confetti"; s.textContent=bits[i%bits.length];
+    s.style.left=(Math.random()*100)+"vw"; s.style.animationDelay=(Math.random()*0.6)+"s";
+    document.body.appendChild(s); (function(el){ setTimeout(function(){ el.remove(); }, 2600); })(s);
+  }
+}
+
+$("nextBtn").addEventListener("click", nextQ);
+$("homeBtn").addEventListener("click", function(){ renderMenu(); showScreen("start"); });
+$("menuBtn").addEventListener("click", function(){ renderMenu(); showScreen("start"); });
+$("mFull").addEventListener("click", function(){ startRound("full"); });
+$("mMiss").addEventListener("click", function(){ startRound("missed"); });
+if (ERRS.length && window.console) console.warn("Answer-key problems:", ERRS);
+renderMenu();
+</script>
+</body>
+</html>
