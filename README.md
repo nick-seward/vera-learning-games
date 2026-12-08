@@ -2,6 +2,8 @@
 
 A small collection of kid-friendly, single-page learning games, hosted with GitHub Pages and designed to work well on iPad Safari.
 
+- **Word Search (Week 13)** – `word-search-week13/` (-ful suffix meaning "full of", -less suffix meaning "without", and the wh/ch digraphs)
+- **Spell It to Save It (Week 13)** – `spell-it-week13/` (Week 13 words: -ful suffix meaning "full of", -less suffix meaning "without", and the wh/ch digraphs; each word lists its own tricky letters)
 - **Inequalities Review** – `inequalities-review/` (interactive review for the Grade 4 inequalities test, Ontario C2.3: read inequalities in words, does a number work, whole numbers between two limits, open vs closed circle, graph it on a tap-to-build number line, solve and graph with the balance model (add x to both sides first, rewrite 8 ≥ x as x ≤ 8), and money/time/length word problems; animated mini-lesson per topic, 54 questions with hints and explanations, on-screen number keypad, a 20-question mixed test, and missed-question review saved on the device)
 - **Word Search (Week 12)** – `word-search-week12/` (post- prefix, ph for the /f/ sound, and silent b in mb words)
 - **Spell It to Save It (Week 12)** – `spell-it-week12/` (Week 12 words: post- prefix, ph for the /f/ sound, and silent b in mb words; each word lists its own tricky letters)
