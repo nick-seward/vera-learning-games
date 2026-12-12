@@ -321,7 +321,7 @@ function sfxAudio(){
   }catch(e){ return null; }
 }
 /* Keep the effects AudioContext asleep except while a chime is playing, so it can't
-   interfere with the iPad's speech read-aloud (sharing the audio output can click). */
+   interfere with the voice clips (sharing the audio output can click). */
 function suspendSfx(){
   clearTimeout(sfxSuspendTimer); sfxSuspendTimer = null;
   try{
@@ -347,7 +347,7 @@ function sfxNote(freq, at, dur, peak){
   o.stop(at + dur + 0.02);                                     // stop only after the fade is done
 }
 function sfxGood(){
-  if(!sfxOn || speechBusy()) return;   // don't start effects audio while the word is being read aloud
+  if(!sfxOn || voiceBusy()) return;   // don't start effects audio while the word is being read aloud
   const ctx = sfxAudio(); if(!ctx) return;
   const t = ctx.currentTime + 0.02;
   sfxNote(659.25, t,        0.28, SFX_PEAK);        // E5
@@ -356,7 +356,7 @@ function sfxGood(){
   suspendSfxAfter(1300);
 }
 function sfxSoft(){
-  if(!sfxOn || speechBusy()) return;   // don't start effects audio while the word is being read aloud
+  if(!sfxOn || voiceBusy()) return;   // don't start effects audio while the word is being read aloud
   const ctx = sfxAudio(); if(!ctx) return;
   const t = ctx.currentTime + 0.02;
   sfxNote(392.00, t,        0.24, SFX_PEAK * 0.7);  // G4
@@ -379,73 +379,61 @@ function toggleSfx(){
   if(sfxOn) sfxGood();   // little preview so she hears it's back on
 }
 
-/* ---------------- speech (fails silently) ---------------- */
-const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+/* ---------------- read-aloud: pre-recorded MP3 clips ----------------
+   Each word has audio/<word>-word.mp3, -sentence.mp3 and -full.mp3 (word + sentence + word in ONE
+   file), made by scripts/generate_spell_audio.py. They start and end with a little silence and a
+   short fade, so they can't pop. One shared Audio element plays everything. */
 const VOICE_KEY = 'spellit-voice';      // "read words aloud" on/off, shared by every Spell It week
 let voiceOn = true;
 try{ voiceOn = localStorage.getItem(VOICE_KEY) !== 'off'; }catch(e){}
-let voice = null, voiceLocked = false;
-/* Pick ONE voice and keep it: prefer a local (on-device) English voice, en-CA then en-US.
-   Once a local voice is chosen it is never swapped, so the voice can't change mid-game. */
-function pickVoice(){
-  try{
-    if(!synth || voiceLocked) return;
-    const vs = synth.getVoices() || [];
-    if(!vs.length) return;
-    const isLocal = v => v.localService !== false;
-    const enCA = v => /^en[-_]CA/i.test(v.lang), enUS = v => /^en[-_]US/i.test(v.lang), en = v => /^en/i.test(v.lang);
-    const pick = vs.find(v => isLocal(v) && enCA(v)) || vs.find(v => isLocal(v) && enUS(v)) || vs.find(v => isLocal(v) && en(v));
-    if(pick){ voice = pick; voiceLocked = true; return; }
-    // no local English voice yet: remember a network one for now, but keep looking for a local one
-    voice = vs.find(enCA) || vs.find(enUS) || vs.find(en) || voice;
-  }catch(e){}
+const voiceAudio = new Audio();
+voiceAudio.preload = 'auto';
+let voiceBroken = false;                // a clip failed to load: fall back to the written hint
+let voiceSeq = 0, voiceFadeTimer = null;
+const canFadeVolume = (() => { try{ const a = new Audio(); a.volume = 0.5; return a.volume === 0.5; }catch(e){ return false; } })();
+voiceAudio.addEventListener('error', () => {
+  if(voiceAudio.error){ voiceBroken = true; try{ refreshVoiceHint(); }catch(e){} }
+});
+function voiceActive(){ return voiceOn && !voiceBroken; }
+function voiceBusy(){ return !voiceAudio.paused && !voiceAudio.ended; }
+function clipUrl(word, kind){
+  return './audio/' + String(word).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '-' + kind + '.mp3';
 }
-pickVoice();
-try{ if(synth && 'onvoiceschanged' in synth) synth.onvoiceschanged = pickVoice; }catch(e){}
-
-/* Join the parts into ONE utterance, e.g. "grateful. I am grateful for my friends. grateful."
-   Separate utterances each start and stop the iPad's speech engine, and each start/stop can pop. */
-function joinSpeech(parts){
-  return parts.map(t => String(t || '').trim()).filter(Boolean)
-    .map(t => /[.!?…]$/.test(t) ? t : t + '.').join(' ');
-}
-function speechBusy(){
-  try{ return !!(synth && (synth.speaking || synth.pending)); }catch(e){ return false; }
-}
-let speakTimer = null, saySeq = 0;
-function speakText(text){
-  const u = new SpeechSynthesisUtterance(text);
-  if(voice){ u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-US'; }
-  u.rate = 0.82; u.pitch = 1.05; u.volume = 0.85;
-  u.onerror = function(){};
-  synth.speak(u);
-}
-function say(parts){
-  try{
-    if(!voiceOn) return;                                   // "Read words aloud" is off
-    if(!synth || typeof SpeechSynthesisUtterance === 'undefined') return;
-    const text = joinSpeech(parts);
-    if(!text) return;
-    suspendSfx();                                          // no effects audio running while speech plays
-    clearTimeout(speakTimer);
-    const seq = ++saySeq;
-    if(!voice) pickVoice();
-    if(speechBusy()){
-      // something is still being read: stop it, give the engine a moment, then speak
-      try{ synth.cancel(); }catch(e){}
-      speakTimer = setTimeout(() => { if(seq === saySeq && voiceOn) speakText(text); }, 100);
-    } else {
-      speakText(text);                                     // idle: speak straight away (keeps the iPad tap permission)
+/* If a clip is still playing, fade it out over ~40 ms before pausing, so cutting it off can't click.
+   (iPad/iPhone don't allow changing the volume; there it just pauses.) */
+function fadeOutVoice(done){
+  clearInterval(voiceFadeTimer);
+  if(!canFadeVolume){ voiceAudio.pause(); done(); return; }
+  let step = 0;
+  voiceFadeTimer = setInterval(() => {
+    step++;
+    voiceAudio.volume = Math.max(0, 1 - step / 4);
+    if(step >= 4){
+      clearInterval(voiceFadeTimer);
+      voiceAudio.pause();
+      voiceAudio.volume = 1;
+      done();
     }
+  }, 10);
+}
+function playVoice(word, kind){          // kind: 'full' | 'word' | 'sentence'
+  try{
+    if(!voiceActive()) return;           // "Read words aloud" is off
+    suspendSfx();                        // no effects audio running while the voice plays
+    const seq = ++voiceSeq;
+    const start = () => {
+      if(seq !== voiceSeq || !voiceActive()) return;   // a newer request replaced this one
+      voiceAudio.src = clipUrl(word, kind);
+      const p = voiceAudio.play();
+      if(p && p.catch) p.catch(() => {});              // blocked or interrupted: fail quietly
+    };
+    if(voiceBusy()) fadeOutVoice(start); else start();
   }catch(e){}
 }
-function sayWordFull(){ const w = cur.item; say([w.word, w.sentence, w.word]); }
-
-/* Cancel only if speech is actually playing or queued. Calling cancel() on an idle
-   speech engine can make iPad Safari's audio cut in/out with an audible click. */
-function stopSpeech(){
-  clearTimeout(speakTimer); saySeq++;
-  try{ if(speechBusy()) synth.cancel(); }catch(e){}
+function sayWordFull(){ playVoice(cur.item.word, 'full'); }
+function stopVoice(){
+  voiceSeq++;
+  try{ if(voiceBusy()) fadeOutVoice(() => {}); else voiceAudio.pause(); }catch(e){}
 }
 function updateVoiceButtons(){
   document.querySelectorAll('.voicebtn').forEach(b => {
@@ -460,13 +448,13 @@ function refreshVoiceHint(){
   if(!cur || !$('play').classList.contains('on')) return;
   const h = $('hintline');
   const blank = sentenceBlank(cur.item);
-  if(!voiceOn || !synth){ if(!h.innerHTML) h.innerHTML = blank; }          // don't replace a tricky-part hint
+  if(!voiceActive()){ if(!h.innerHTML) h.innerHTML = blank; }          // don't replace a tricky-part hint
   else if(h.innerHTML === blank){ h.innerHTML = ''; }                        // read-aloud back on: remove the written hint
 }
 function toggleVoice(){
   voiceOn = !voiceOn;
   try{ localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off'); }catch(e){}
-  if(!voiceOn) stopSpeech();
+  if(!voiceOn) stopVoice();
   updateVoiceButtons();
   refreshVoiceHint();
 }
@@ -569,7 +557,7 @@ function loadWord(item){
     : 'Word ' + (game.idx+1) + ' of ' + game.total;
   document.querySelectorAll('.candle').forEach((c,i) => c.classList.toggle('now', !isReview && i === game.idx));
   setMsg(isReview ? 'Your tricky words are back! Listen and spell 🦉' : 'Listen, then spell the word! 👂', 'soft');
-  $('hintline').innerHTML = (synth && voiceOn) ? '' : sentenceBlank(item);
+  $('hintline').innerHTML = voiceActive() ? '' : sentenceBlank(item);
   $('lasttry').innerHTML = '';
   $('nextbtn').classList.remove('show');
   $('kbd').classList.remove('off');
@@ -665,7 +653,7 @@ function wrong(){
     $('hintline').innerHTML = trickyHint(w);
     $('kbd').classList.add('off');
     renderSlots({ reveal:true, tricky:true });
-    say([w]);
+    playVoice(w, 'word');
     revealTimer = setTimeout(() => {
       cur.state = 'copy';
       cur.typed = cur.lock ? [w[0]] : [];
@@ -706,7 +694,7 @@ function next(){
 function starsFor(first, total){ const p = total ? first/total : 0; return p >= .9 ? 3 : p >= .6 ? 2 : 1; }
 function endGame(){
   clearTimeout(revealTimer);
-  stopSpeech();
+  stopVoice();
   const stars = starsFor(game.firstTry, game.total);
   const key = game.kind + '-' + store.mode;
   const prev = store.best[key];
@@ -750,20 +738,20 @@ $('btnTricky').addEventListener('click', () => startGame('tricky'));
 $('btnEndTricky').addEventListener('click', () => startGame('tricky'));
 $('btnAgain').addEventListener('click', () => startGame(game && game.kind === 'tricky' && store.tricky.length ? 'tricky' : (game && game.kind === 'all' ? 'all' : 'round')));
 $('btnMenu').addEventListener('click', () => { refreshTrickyButtons(); show('start'); });
-$('btnHome').addEventListener('click', () => { clearTimeout(revealTimer); stopSpeech(); cur = null; refreshTrickyButtons(); show('start'); });
-$('btnHear').addEventListener('click', () => { if(cur) say([cur.item.word]); });
-$('btnSentence').addEventListener('click', () => { if(cur) say([cur.item.sentence, cur.item.word]); });
+$('btnHome').addEventListener('click', () => { clearTimeout(revealTimer); stopVoice(); cur = null; refreshTrickyButtons(); show('start'); });
+$('btnHear').addEventListener('click', () => { if(cur) playVoice(cur.item.word, 'word'); });
+$('btnSentence').addEventListener('click', () => { if(cur) playVoice(cur.item.word, 'sentence'); });
 $('nextbtn').addEventListener('click', next);
 document.querySelectorAll('.soundbtn:not(.voicebtn)').forEach(b => b.addEventListener('click', toggleSfx));
 updateSoundButtons();
 document.querySelectorAll('.voicebtn').forEach(b => b.addEventListener('click', toggleVoice));
 updateVoiceButtons();
-$('plist').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if(b) say([b.dataset.w]); });
+$('plist').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if(b) playVoice(b.dataset.w, 'word'); });
 setMode(store.mode === 'normal' ? 'normal' : 'easy');
 
 /* small read-only hook used by automated tests */
 window.SpellGame = { get word(){ return cur ? cur.item.word : null; }, get state(){ return cur ? cur.state : null; }, WORDS,
-  get sfxOn(){ return sfxOn; }, get voiceOn(){ return voiceOn; }, get voiceName(){ return voice ? voice.name : null; }, get audioState(){ return sfxCtx ? sfxCtx.state : 'none'; }, get audio(){ return sfxCtx; }, get analyser(){ return sfxAnalyser; }, get ctxCount(){ return sfxCtx ? 1 : 0; } };
+  get sfxOn(){ return sfxOn; }, get voiceOn(){ return voiceOn; }, get voiceBroken(){ return voiceBroken; }, get voiceSrc(){ return voiceAudio.getAttribute('src'); }, get voicePlaying(){ return voiceBusy(); }, get audioState(){ return sfxCtx ? sfxCtx.state : 'none'; }, get audio(){ return sfxCtx; }, get analyser(){ return sfxAnalyser; }, get ctxCount(){ return sfxCtx ? 1 : 0; } };
 </script>
 </body>
 </html>
